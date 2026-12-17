@@ -1,0 +1,2546 @@
+<!doctype html>
+<html lang="ru" data-mode="noir">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KOVA LIGHT — KOVA-01 · Модульный подвесной светильник</title>
+  <meta name="description" content="KOVA-01 — модульный архитектурный подвесной светильник с раскрывающимися лепестками-отражателями, 2700–6000K, угол пучка 15°–110°." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <meta property="og:title" content="KOVA LIGHT — KOVA-01" />
+  <meta property="og:description" content="Свет, который меняет форму пространства." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0C0E'/%3E%3Crect x='11' y='5' width='10' height='20' rx='1' fill='%2314161A' stroke='%23ffffff33'/%3E%3Crect x='15.5' y='10' width='1' height='10' fill='%23FFD9A0'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   KOVA LIGHT — KOVA-01
+   Architectural Dark / Engineered Minimalism
+   ========================================================= */
+
+/* ---------- Animatable theme tokens (configurator) ---------- */
+@property --m-edge { syntax: '<color>'; inherits: true; initial-value: #050506; }
+@property --m-dark { syntax: '<color>'; inherits: true; initial-value: #0f1013; }
+@property --m-mid  { syntax: '<color>'; inherits: true; initial-value: #1d1f23; }
+@property --m-hi   { syntax: '<color>'; inherits: true; initial-value: #3a3d43; }
+@property --m-spec { syntax: '<color>'; inherits: true; initial-value: #6a707a; }
+@property --m-rim  { syntax: '<color>'; inherits: true; initial-value: #505660; }
+@property --m-mid2 { syntax: '<color>'; inherits: true; initial-value: #24272c; }
+@property --light  { syntax: '<color>'; inherits: true; initial-value: #FFE2B0; }
+@property --grain  { syntax: '<number>'; inherits: true; initial-value: 0.12; }
+
+:root {
+  --bg: #0B0C0E;
+  --card: #14161A;
+  --card-2: #101215;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --text: #ECEDEF;
+  --muted: #8E939B;
+  --dim: #5D626A;
+  --danger: #FF6B6B;
+  --ok: #7BE0A6;
+
+  --f-head: 'Unbounded', 'Manrope', system-ui, sans-serif;
+  --f-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --pad: clamp(20px, 4vw, 64px);
+  --radius: 4px;
+  --header-h: 72px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+
+  /* default: matte black monolith, 3000K standby */
+  --m-edge: #040405; --m-dark: #0e1013; --m-mid: #1c1f24; --m-hi: #3f444d;
+  --m-spec: #6e7582; --m-rim: #525965; --m-mid2: #24282e;
+  --light: #FFE2B0; --grain: .14;
+  --accent: color-mix(in srgb, var(--light) 82%, #fff);
+
+  transition: --m-edge .9s var(--ease), --m-dark .9s var(--ease), --m-mid .9s var(--ease),
+              --m-hi .9s var(--ease), --m-spec .9s var(--ease), --m-rim .9s var(--ease),
+              --m-mid2 .9s var(--ease), --light .9s var(--ease), --grain .9s var(--ease);
+}
+html[data-mode="carbon"] { --m-edge: #050608; --m-dark: #14171c; --m-mid: #2a2f38; --m-hi: #646e7d; --m-spec: #9fb0c7; --m-rim: #71849e; --m-mid2: #353c48; --light: #7CC4FA; --grain: .18; }
+html[data-mode="titan"]  { --m-edge: #383b40; --m-dark: #7d8289; --m-mid: #b3b8bf; --m-hi: #eef1f5; --m-spec: #ffffff; --m-rim: #d7dce3; --m-mid2: #9ba0a8; --light: #F6F1E7; --grain: .32; }
+html[data-mode="brass"]  { --m-edge: #2c1e09; --m-dark: #74531f; --m-mid: #b88c42; --m-hi: #f5d68e; --m-spec: #fff5d4; --m-rim: #e4ba6a; --m-mid2: #9b7333; --light: #FF9E44; --grain: .3; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* architectural 1px grid */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 100%);
+}
+main, footer { position: relative; z-index: 1; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+::selection { background: color-mix(in srgb, var(--light) 40%, transparent); }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+.mono { font-family: var(--f-mono); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+
+/* Top 1px scroll progress hairline */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none; }
+.scroll-progress i {
+  display: block; width: 100%; height: 100%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--light) 35%, transparent), var(--accent));
+  box-shadow: 0 0 10px var(--light);
+  transform-origin: left; transform: scaleX(0); will-change: transform;
+}
+.muted { color: var(--muted); }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--card); padding: 10px 14px; border: 1px solid var(--line-2); }
+.skip:focus { left: 8px; }
+
+.container { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* ---------- Type ---------- */
+.h1, .h2, .h3 { font-family: var(--f-head); text-transform: uppercase; font-weight: 500; margin: 0; letter-spacing: -.01em; }
+.h1 { font-size: clamp(26px, 3.2vw + 12px, 60px); line-height: 1.04; margin: 18px 0 22px; }
+.h1 .line { display: block; overflow: hidden; padding-bottom: .04em; }
+.h1 .line > span { display: inline-block; }
+.h2 { font-size: clamp(24px, 2.2vw + 12px, 44px); line-height: 1.08; margin: 16px 0 18px; }
+.h3 { font-size: clamp(16px, .6vw + 12px, 20px); line-height: 1.25; }
+.accent-text {
+  background: linear-gradient(92deg, var(--text) 0%, var(--accent) 55%, color-mix(in srgb, var(--light) 65%, #000) 110%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { color: var(--muted); font-size: clamp(15px, .3vw + 14px, 17px); line-height: 1.65; max-width: 46ch; margin: 0; }
+.eyebrow { margin: 0; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+.eyebrow span { color: var(--dim); }
+.eyebrow .idx { color: var(--accent); margin-right: 8px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  --h: 52px;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--h); padding: 0 24px;
+  border-radius: var(--radius);
+  font: 600 13px/1 var(--f-body); letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid transparent; cursor: pointer;
+  transition: background .3s var(--ease), border-color .3s var(--ease), color .3s, transform .2s, box-shadow .4s;
+  white-space: nowrap;
+}
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .3s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--accent); color: #0B0C0E; box-shadow: 0 0 0 0 transparent; }
+.btn--primary:hover { box-shadow: 0 10px 40px -10px color-mix(in srgb, var(--light) 70%, transparent); }
+.btn--ghost { border-color: var(--line-2); background: rgba(255,255,255,.02); color: var(--text); }
+.btn--ghost:hover { border-color: color-mix(in srgb, var(--light) 50%, transparent); background: rgba(255,255,255,.04); }
+.btn--sm { --h: 40px; padding: 0 16px; font-size: 11.5px; }
+.btn--block { width: 100%; }
+
+/* ---------- Header (aligned to strict 1360px architectural container rail) ---------- */
+.header {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  height: var(--header-h);
+  display: flex; align-items: center;
+  transition: background .4s, border-color .4s, height .4s;
+  border-bottom: 1px solid transparent;
+}
+.header__inner { display: flex; align-items: center; gap: 32px; }
+.header.is-scrolled { background: rgba(11,12,14,.78); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); border-color: var(--line); height: 62px; }
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo__mark { width: 16px; height: 26px; border: 1px solid var(--line-2); background: var(--card); border-radius: 2px; position: relative; }
+.logo__mark i { position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1.5px; transform: translateX(-50%); background: var(--accent); box-shadow: 0 0 8px var(--light); }
+.logo__word { font: 600 15px/1 var(--f-head); letter-spacing: .14em; }
+.logo__word span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.nav { display: flex; gap: 28px; margin-left: auto; }
+.nav a { font-size: 13.5px; color: var(--muted); transition: color .25s; position: relative; padding: 6px 0; }
+.nav a:hover { color: var(--text); }
+.header__cta { margin-left: 8px; }
+
+/* =========================================================
+   STORY — sticky stage + 4 panels
+   ========================================================= */
+.story { position: relative; z-index: 1; }
+.stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  overflow: hidden;
+  z-index: 0;
+}
+.stage__axis {
+  position: absolute; top: 0; bottom: 0; left: 71%;
+  width: 1px; background: linear-gradient(to bottom, transparent, var(--line) 20%, var(--line) 80%, transparent);
+}
+.stage__axis::after {
+  content: ""; position: absolute; left: -48vw; right: -48vw; top: 58%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent);
+}
+.lamp-wrap { position: absolute; top: 0; bottom: 0; left: 42%; right: 0; }
+.lamp { width: 100%; height: 100%; overflow: visible; }
+
+/* SVG theming */
+.s-edge { stop-color: var(--m-edge); } .s-dark { stop-color: var(--m-dark); } .s-mid { stop-color: var(--m-mid); }
+.s-hi { stop-color: var(--m-hi); } .s-spec { stop-color: var(--m-spec); } .s-rim { stop-color: var(--m-rim); } .s-mid2 { stop-color: var(--m-mid2); }
+
+/* Multi-layer atmospheric beam & haze stops */
+.cc0 { stop-color: color-mix(in srgb, var(--light) 55%, #fff); stop-opacity: .88; }
+.cc1 { stop-color: var(--light); stop-opacity: .42; }
+.cc2 { stop-color: var(--light); stop-opacity: .09; }
+.c0  { stop-color: var(--light); stop-opacity: .66; }
+.c1  { stop-color: var(--light); stop-opacity: .26; }
+.c1b { stop-color: var(--light); stop-opacity: .07; }
+.c2  { stop-color: var(--light); stop-opacity: 0; }
+.cw0 { stop-color: var(--light); stop-opacity: .44; }
+.cw1 { stop-color: var(--light); stop-opacity: .16; }
+.cw2 { stop-color: var(--light); stop-opacity: .04; }
+.p0  { stop-color: var(--light); stop-opacity: .36; }
+.p0b { stop-color: var(--light); stop-opacity: .12; }
+.pc0 { stop-color: color-mix(in srgb, var(--light) 65%, #fff); stop-opacity: .44; }
+.p1  { stop-color: var(--light); stop-opacity: 0; }
+.hz0 { stop-color: color-mix(in srgb, var(--light) 70%, #fff); stop-opacity: .72; }
+.hz1 { stop-color: var(--light); stop-opacity: .34; }
+.hz2 { stop-color: var(--light); stop-opacity: .1; }
+.b0  { stop-color: var(--light); stop-opacity: .11; }
+.b0b { stop-color: var(--light); stop-opacity: .035; }
+.b1  { stop-color: var(--light); stop-opacity: 0; }
+
+.lz { stop-color: color-mix(in srgb, var(--light) 60%, #fff); } .lz2 { stop-color: var(--light); stop-opacity: .78; }
+.d0 { stop-color: var(--light); stop-opacity: .18; } .d1 { stop-color: color-mix(in srgb, var(--light) 70%, #fff); stop-opacity: 1; }
+.glow-fill { fill: var(--light); }
+.slit { fill: color-mix(in srgb, var(--light) 45%, #fff); }
+#slitGlow { animation: breathe 4.5s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .88; } 50% { opacity: .58; } }
+.brush { mix-blend-mode: overlay; opacity: var(--grain); pointer-events: none; }
+.lens-ring { stroke: var(--m-hi); }
+.led-dot { fill: color-mix(in srgb, var(--light) 55%, #fff); }
+.beam { mix-blend-mode: screen; }
+
+/* Strict upper-hinge pivot transform-origin for side reflector petals */
+.petal { transform-box: view-box; will-change: transform; }
+#petalL { transform-origin: 327.5px 389px; }
+#petalR { transform-origin: 372.5px 389px; }
+
+.strut-o { stroke: #050506; stroke-width: 5; stroke-linecap: round; }
+.strut-i { stroke: var(--m-mid); stroke-width: 2.2; stroke-linecap: round; }
+.strut-j { fill: #0b0c0e; stroke: var(--m-hi); stroke-width: 1; }
+
+.callouts .co { opacity: 0; transition: filter .3s var(--ease); }
+.callouts path { fill: none; stroke: rgba(236,237,239,.55); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; transition: stroke .3s, stroke-width .3s; }
+.callouts circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.2; transition: r .3s; }
+.co-t { font: 500 13px var(--f-mono); fill: var(--text); letter-spacing: .04em; transition: fill .3s; }
+.co-s { font: 400 10.5px var(--f-mono); fill: var(--muted); letter-spacing: .04em; }
+
+/* Interactive Exploded View node focus */
+#nMount, #nRad, #nLed, #nLens { transition: opacity .35s var(--ease), filter .35s var(--ease); }
+.lamp.has-focus #nMount, .lamp.has-focus #nRad, .lamp.has-focus #nLed, .lamp.has-focus #nLens { opacity: .2; }
+.lamp.has-focus #co1, .lamp.has-focus #co2, .lamp.has-focus #co3, .lamp.has-focus #co4 { opacity: .18 !important; }
+.lamp[data-focus="1"] #nMount, .lamp[data-focus="2"] #nRad, .lamp[data-focus="3"] #nLed, .lamp[data-focus="4"] #nLens { opacity: 1; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--light) 35%, transparent)); }
+.lamp[data-focus="1"] #co1, .lamp[data-focus="2"] #co2, .lamp[data-focus="3"] #co3, .lamp[data-focus="4"] #co4 { opacity: 1 !important; }
+.lamp[data-focus="1"] #co1 path, .lamp[data-focus="2"] #co2 path, .lamp[data-focus="3"] #co3 path, .lamp[data-focus="4"] #co4 path { stroke: var(--accent); stroke-width: 1.5; }
+.lamp[data-focus="1"] #co1 .co-t, .lamp[data-focus="2"] #co2 .co-t, .lamp[data-focus="3"] #co3 .co-t, .lamp[data-focus="4"] #co4 .co-t { fill: var(--accent); }
+
+/* HUD — right edge aligned strictly to 1360px container rail */
+.hud {
+  position: absolute; right: max(var(--pad), calc((100vw - 1360px) / 2 + var(--pad))); bottom: 40px; margin: 0;
+  display: grid; grid-template-columns: repeat(4, auto); gap: 0;
+  border: 1px solid var(--line); background: rgba(20,22,26,.62);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-size: 11px;
+}
+.hud div { padding: 10px 16px; border-left: 1px solid var(--line); min-width: 96px; }
+.hud div:first-child { border-left: 0; }
+.hud dt { color: var(--dim); letter-spacing: .14em; font-size: 10px; }
+.hud dd { margin: 4px 0 0; color: var(--text); white-space: nowrap; }
+#hudCct { color: var(--accent); }
+
+/* Rail — right edge aligned strictly to 1360px container rail */
+.rail { position: absolute; right: max(calc(var(--pad) - 8px), calc((100vw - 1360px) / 2 + var(--pad) - 8px)); top: 50%; transform: translateY(-50%); display: none; flex-direction: column; align-items: flex-end; gap: 4px; z-index: 3; }
+.rail a { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; padding: 6px 8px; font-size: 10.5px; color: var(--dim); transition: color .3s; }
+.rail i { width: 14px; height: 1px; background: currentColor; transition: width .4s var(--ease); }
+.rail a.is-active { color: var(--accent); }
+.rail a.is-active i { width: 30px; }
+
+/* Panels — strict left rail aligned to 1360px container */
+.panels {
+  position: relative; z-index: 2;
+  max-width: 1360px; margin: -100vh auto 0; margin-top: -100svh;
+  pointer-events: none;
+}
+.panel {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding: calc(var(--header-h) + 40px) var(--pad) 120px var(--pad);
+  position: relative;
+}
+.panel--long { min-height: 175vh; align-items: flex-start; }
+.panel--long .panel__inner { position: sticky; top: 18vh; }
+.panel__inner { width: 100%; max-width: 520px; pointer-events: auto; }
+.panel--hero .panel__inner { max-width: 620px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.specs { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; margin: 44px 0 0; border-top: 1px solid var(--line); max-width: 560px; }
+.specs li { padding: 16px 16px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.specs li + li { padding-left: 16px; border-left: 1px solid var(--line); }
+.specs b { font-weight: 500; font-size: clamp(15px, 1vw + 8px, 19px); color: var(--text); white-space: nowrap; }
+.specs span { font-size: 10.5px; color: var(--dim); letter-spacing: .12em; }
+
+.scroll-hint { position: absolute; left: var(--pad); bottom: 34px; display: flex; align-items: center; gap: 12px; font-size: 10.5px; letter-spacing: .3em; color: var(--dim); }
+.scroll-hint i { width: 1px; height: 36px; background: linear-gradient(var(--accent), transparent); animation: drip 2.2s var(--ease) infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* Live Photometric IES Polar Card (Screen 02) */
+.photometry { margin-top: 28px; padding: 18px 20px 16px; }
+.photometry__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; color: var(--dim); letter-spacing: .14em; }
+.photometry__vals { display: flex; align-items: baseline; gap: 14px; }
+.photometry__vals b { font-weight: 500; font-size: 24px; color: var(--accent); letter-spacing: 0; }
+.photometry__vals span { font-size: 11.5px; color: var(--text); letter-spacing: .04em; }
+.photometry__svg { width: 100%; height: auto; max-height: 132px; margin: 8px 0 6px; overflow: visible; }
+.ies-grid path, .ies-grid line { fill: none; stroke: rgba(255,255,255,.15); stroke-width: .75; stroke-dasharray: 2 3; }
+.ies-grid line { stroke-dasharray: none; stroke: rgba(255,255,255,.2); }
+.ies-lbl text { font-size: 8.5px; fill: var(--dim); letter-spacing: .06em; }
+.ies-curve { stroke: var(--accent); stroke-width: 1.4; stroke-linejoin: round; }
+.ies-origin { fill: var(--accent); }
+.beam-meter__bar { height: 2px; background: var(--line); margin: 10px 0 10px; position: relative; overflow: hidden; }
+.beam-meter__bar i { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); box-shadow: 0 0 12px var(--light); }
+.photometry__foot { display: flex; justify-content: space-between; font-size: 10px; color: var(--dim); letter-spacing: .12em; }
+#diamVal { color: var(--muted); }
+
+/* Glow cards (cursor-follow border light) */
+.glow {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  isolation: isolate;
+}
+.glow::before, .glow::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.glow::before {
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--light) 75%, #fff), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  z-index: 2;
+}
+.glow::after {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--light) 9%, transparent), transparent 60%);
+  z-index: -1;
+}
+.glow.is-near::before, .glow:hover::before { opacity: 1; }
+.glow.is-near::after, .glow:hover::after { opacity: 1; }
+
+/* Modes */
+.modes { display: grid; gap: 10px; margin-top: 30px; }
+.mode {
+  display: grid; grid-template-columns: 34px 30px 1fr auto; align-items: center; gap: 14px;
+  min-height: 60px; padding: 12px 18px; text-align: left; cursor: pointer;
+  transition: border-color .3s, background .3s, transform .2s;
+}
+.mode:hover { transform: translateX(4px); }
+.mode[aria-pressed="true"] { border-color: color-mix(in srgb, var(--light) 55%, transparent); background: color-mix(in srgb, var(--light) 6%, var(--card)); }
+.mode__sw { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); position: relative; }
+.mode__sw::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--card); }
+.mode__sw--carbon { background: linear-gradient(110deg, #0a0b0d, #5e6570 40%, #1d2026 70%, #2c3038); }
+.mode__sw--carbon::after { background: #7CC4FA; box-shadow: 0 0 8px #7CC4FA; }
+.mode__sw--titan { background: linear-gradient(110deg, #6c7076, #f5f6f8 40%, #9a9ea4 70%, #c3c6ca); }
+.mode__sw--titan::after { background: #F6F1E7; box-shadow: 0 0 8px #F6F1E7; }
+.mode__sw--brass { background: linear-gradient(110deg, #5a4119, #f6d898 40%, #9d7637 70%, #c9a35a); }
+.mode__sw--brass::after { background: #FF9E44; box-shadow: 0 0 8px #FF9E44; }
+.mode__idx { font-size: 11px; color: var(--dim); }
+.mode__name { font: 500 14px/1 var(--f-head); text-transform: uppercase; letter-spacing: .04em; }
+.mode__spec { font-size: 11.5px; color: var(--muted); }
+.mode[aria-pressed="true"] .mode__idx, .mode[aria-pressed="true"] .mode__spec { color: var(--accent); }
+
+/* Tactile DALI-2 Brightness Dimmer */
+.dimmer { margin-top: 12px; padding: 14px 18px 16px; }
+.dimmer__head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; color: var(--dim); letter-spacing: .14em; margin-bottom: 12px; }
+.dimmer__head label { cursor: pointer; }
+.dimmer__head b { font-weight: 500; font-size: 13px; color: var(--accent); letter-spacing: .04em; }
+.dimmer__track { display: flex; align-items: center; }
+.dimmer input[type="range"] {
+  --pct: 100%;
+  -webkit-appearance: none; appearance: none; width: 100%; height: 2px; border-radius: 2px; cursor: pointer;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct), var(--line) var(--pct), var(--line) 100%);
+  outline: none;
+}
+.dimmer input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--light) 70%, transparent);
+  transition: transform .2s var(--ease);
+}
+.dimmer input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.dimmer input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--light) 70%, transparent);
+}
+
+.readout { display: grid; grid-template-columns: auto auto 1fr; margin: 18px 0 0; border-top: 1px solid var(--line); }
+.readout div { padding: 14px 18px 0 0; }
+.readout div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.readout dt { font-size: 10px; color: var(--dim); letter-spacing: .14em; }
+.readout dd { margin: 4px 0 0; font-size: 14px; color: var(--text); white-space: nowrap; transition: color .4s; }
+.readout dd.flash { animation: flash .55s var(--ease); }
+@keyframes flash { 0% { color: var(--accent); opacity: .65; } 100% { color: var(--text); opacity: 1; } }
+
+/* Interactive Exploded View nodes list */
+.nodes { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--line); }
+.nodes li { border-bottom: 1px solid var(--line); }
+.node-btn {
+  width: 100%; background: none; border: 0; padding: 13px 10px 13px 0; text-align: left; cursor: pointer;
+  display: grid; grid-template-columns: 36px 1fr; row-gap: 3px; align-items: baseline;
+  transition: padding-left .25s var(--ease), background .25s;
+}
+.node-btn span { font-family: var(--f-mono); color: var(--accent); font-size: 11.5px; }
+.node-btn strong { font-weight: 500; font-size: 13.5px; color: var(--text); transition: color .25s; }
+.node-btn em { grid-column: 2; font-style: normal; font-family: var(--f-mono); font-size: 11px; color: var(--muted); font-weight: 400; }
+.node-btn:hover, .node-btn.is-active { padding-left: 10px; background: color-mix(in srgb, var(--light) 5%, transparent); }
+.node-btn:hover strong, .node-btn.is-active strong { color: var(--accent); }
+
+/* =========================================================
+   SECTIONS — seamless architectural continuity
+   ========================================================= */
+.section { padding: clamp(80px, 10vw, 148px) 0; position: relative; }
+.section__head { max-width: 640px; margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* Architectural axis bridge connecting sticky KOVA-01 stage into Cases */
+.cases {
+  padding-top: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(11,12,14,.55) 18%, rgba(11,12,14,.82) 100%);
+}
+.bridge {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: clamp(28px, 5vw, 64px) 0 clamp(48px, 7vw, 88px);
+  position: relative;
+}
+.bridge__line {
+  width: 1px; height: clamp(64px, 9vw, 120px);
+  background: linear-gradient(to bottom, transparent, var(--line-2) 45%, color-mix(in srgb, var(--light) 65%, transparent));
+}
+.bridge__dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--light) 70%, transparent);
+}
+.bridge__label { font-size: 10.5px; letter-spacing: .22em; color: var(--dim); }
+
+.cases__head {
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+  padding-bottom: clamp(32px, 4vw, 52px);
+  margin-bottom: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.cases__head .h2 { margin-bottom: 0; }
+.cases__head-aside { display: grid; gap: 14px; justify-items: start; }
+.cases__count { margin: 0; font-size: 11px; letter-spacing: .16em; color: var(--dim); }
+
+/* Asymmetric 12-column editorial gallery */
+.cases__editorial {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(20px, 2.4vw, 32px);
+  align-items: stretch;
+}
+.case {
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transition: border-color .4s var(--ease);
+}
+.case--wide { grid-column: span 7; }
+.case--tall { grid-column: span 5; }
+.case--feature {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+}
+
+.case__media {
+  margin: 0; position: relative; overflow: hidden;
+  background: #090a0c;
+  flex: 1 1 auto;
+}
+.case--wide .case__media { aspect-ratio: 16 / 10.8; }
+.case--tall .case__media { aspect-ratio: 10 / 10.4; }
+.case--feature .case__media { aspect-ratio: 16 / 9; height: 100%; }
+
+/* Tonal integration so photography melts into #0B0C0E */
+.case__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(11,12,14,.55) 0%, rgba(11,12,14,.08) 28%, transparent 55%),
+    radial-gradient(ellipse 110% 100% at 50% 45%, transparent 58%, rgba(11,12,14,.42) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.case__media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1.03);
+  transition: transform 1.2s var(--ease), filter .8s var(--ease);
+  filter: contrast(1.03) saturate(.94);
+  will-change: transform;
+}
+.case--tall .case__media img { object-position: 50% 62%; }
+.case:hover .case__media img { transform: scale(1.075); filter: contrast(1.05) saturate(1); }
+
+.case__info {
+  padding: clamp(22px, 2.4vw, 32px);
+  display: flex; flex-direction: column; gap: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+.case--feature .case__info {
+  border-top: 0;
+  border-left: 1px solid var(--line);
+  padding: clamp(26px, 3vw, 44px);
+  justify-content: center;
+}
+.case__top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  font-size: 10.5px; letter-spacing: .12em; color: var(--dim);
+}
+.case__num { color: var(--accent); font-weight: 500; }
+.case__spec { margin-left: auto; color: var(--muted); }
+.case__desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; max-width: 48ch; }
+
+.case__specs {
+  margin: 18px 0 0; padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: grid; gap: 12px;
+}
+.case__specs div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 11.5px; }
+.case__specs dt { color: var(--dim); letter-spacing: .14em; }
+.case__specs dd { margin: 0; color: var(--text); text-align: right; }
+
+.case__more {
+  margin-top: auto; padding: 14px 0 0;
+  border: 0; border-top: 1px solid var(--line); background: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 10.5px; letter-spacing: .16em; color: var(--muted); cursor: pointer;
+  transition: color .25s var(--ease);
+}
+.case__more svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .3s var(--ease); }
+.case:hover .case__more, .case__more:hover { color: var(--accent); }
+.case:hover .case__more svg, .case__more:hover svg { transform: translateX(4px); }
+
+/* Request */
+.request { border-top: 1px solid var(--line); }
+.request__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+.request__intro { position: sticky; top: 110px; }
+.perks { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; max-width: 440px; }
+.perks li { display: grid; grid-template-columns: 84px 1fr; align-items: center; padding: 16px 18px; }
+.perks b { font-weight: 500; font-size: 18px; color: var(--accent); }
+.perks span { font-size: 14px; color: var(--muted); }
+
+/* Architect tech files bar */
+.tech-docs { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 440px; }
+.tech-docs__label { margin: 0 0 12px; font-size: 10px; letter-spacing: .16em; color: var(--dim); }
+.tech-docs__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.doc-pill {
+  height: 36px; padding: 0 12px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); font-size: 10.5px; letter-spacing: .12em; color: var(--muted);
+  cursor: pointer; transition: border-color .25s, color .25s, background .25s;
+}
+.doc-pill:hover { border-color: color-mix(in srgb, var(--light) 55%, transparent); color: var(--accent); background: color-mix(in srgb, var(--light) 5%, var(--card)); }
+
+/* Live Engineering Estimate inside form */
+.estimate {
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--light) 35%, transparent);
+  background: color-mix(in srgb, var(--light) 5%, var(--card-2));
+  border-radius: var(--radius);
+  display: grid; gap: 6px;
+  animation: errIn .35s var(--ease);
+}
+.estimate[hidden] { display: none; }
+.estimate__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 10px; letter-spacing: .14em; color: var(--dim); }
+.estimate__head b { font-size: 13.5px; font-weight: 500; color: var(--accent); letter-spacing: .04em; }
+.estimate__sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 11px; color: var(--muted); }
+
+.form-card { padding: clamp(22px, 3vw, 40px); }
+.form { display: grid; gap: 20px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field label, .field legend { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0; }
+.field legend { margin-bottom: 8px; }
+.field input[type="text"], .field input[type="tel"], .field input[type="email"], .field input[type="number"], .field textarea {
+  width: 100%; height: 52px; padding: 0 16px;
+  background: var(--card-2); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  font: 500 15px var(--f-body);
+  transition: border-color .25s, box-shadow .25s, background .25s;
+  -moz-appearance: textfield;
+}
+.field input::-webkit-outer-spin-button, .field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.field textarea { height: auto; min-height: 96px; padding: 14px 16px; resize: vertical; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: var(--dim); }
+.field input:hover, .field textarea:hover { border-color: var(--line-2); }
+.field input:focus, .field textarea:focus { outline: none; border-color: color-mix(in srgb, var(--light) 60%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--light) 12%, transparent); }
+.field.is-invalid input, .field.is-invalid textarea { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(255,107,107,.1); }
+.field.is-valid input { border-color: rgba(123,224,166,.45); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%237BE0A6' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 16px; padding-right: 40px; }
+.field__err { margin: 0; min-height: 0; font-size: 12.5px; color: var(--danger); display: none; }
+.field.is-invalid .field__err { display: block; animation: errIn .3s var(--ease); }
+@keyframes errIn { from { opacity: 0; transform: translateY(-4px); } }
+.field.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+.range-wrap { position: relative; }
+.range-wrap__unit { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--dim); pointer-events: none; }
+.field.is-valid .range-wrap__unit { right: 42px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; color: var(--muted); background: var(--card-2); transition: all .25s var(--ease); }
+.chip:hover span { border-color: var(--line-2); color: var(--text); }
+.chip input:checked + span { border-color: color-mix(in srgb, var(--light) 60%, transparent); color: var(--text); background: color-mix(in srgb, var(--light) 8%, var(--card-2)); }
+.chip input:focus-visible + span { outline: 1px solid var(--accent); outline-offset: 2px; }
+.field.is-invalid .chip span { border-color: rgba(255,107,107,.45); }
+
+.check { display: flex !important; align-items: center; gap: 12px; text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; font-size: 14px !important; color: var(--muted) !important; cursor: pointer; position: relative; min-height: 44px; }
+.check input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.check__box { flex: none; width: 22px; height: 22px; border: 1px solid var(--line-2); border-radius: 3px; background: var(--card-2); display: grid; place-items: center; transition: all .25s; }
+.check__box::after { content: ""; width: 10px; height: 6px; border-left: 2px solid #0B0C0E; border-bottom: 2px solid #0B0C0E; transform: rotate(-45deg) translate(1px, -1px) scale(0); transition: transform .25s var(--ease); }
+.check input:checked + .check__box { background: var(--accent); border-color: var(--accent); }
+.check input:checked + .check__box::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+.check input:focus-visible + .check__box { outline: 1px solid var(--accent); outline-offset: 2px; }
+.field--check.is-invalid .check__box { border-color: var(--danger); }
+
+.btn__spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(11,12,14,.25); border-top-color: #0B0C0E; border-radius: 50%; animation: spin .7s linear infinite; }
+.btn.is-loading .btn__label { opacity: .6; }
+.btn.is-loading .btn__spinner { display: inline-block; }
+.btn.is-loading { pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.form__note { margin: -4px 0 0; text-align: center; font-size: 10.5px; color: var(--dim); letter-spacing: .14em; }
+
+.success { text-align: center; padding: clamp(20px, 4vw, 48px) 0; display: grid; justify-items: center; gap: 14px; }
+.success:focus { outline: none; }
+.success .lead { margin: 0 auto 10px; text-align: center; }
+.success__icon { width: 72px; height: 72px; margin-bottom: 8px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.success__icon circle { stroke-dasharray: 190; stroke-dashoffset: 190; animation: draw 1s var(--ease) forwards; opacity: .6; }
+.success__icon path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .6s .6s var(--ease) forwards; stroke-width: 2.2; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.success .eyebrow span { color: var(--accent); }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); padding: 36px 0; }
+.footer__grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; }
+.footer p { margin: 0; font-size: 11px; letter-spacing: .12em; }
+.footer__links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; font-size: 12.5px; }
+.footer__links a, .footer__spec { color: var(--muted); transition: color .25s; background: none; border: 0; padding: 0; cursor: pointer; }
+.footer__links a:hover, .footer__spec:hover { color: var(--accent); }
+
+/* Architectural Modals (Case Lightbox & KOVA-01 Technical Datasheet) */
+.modal {
+  padding: 0; border: 0; background: transparent; color: var(--text);
+  max-width: min(1040px, calc(100vw - 32px)); width: 100%;
+  margin: auto; overflow: visible;
+}
+.modal::backdrop { background: rgba(7, 8, 10, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.modal[open] { animation: modalIn .35s var(--ease); }
+@keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+.modal__box {
+  position: relative;
+  background: var(--card); border: 1px solid var(--line-2); border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, .75);
+}
+.modal__box--case { display: grid; grid-template-columns: 1.2fr 1fr; }
+.modal__box--spec { padding: clamp(24px, 4vw, 44px); max-width: 780px; margin: 0 auto; }
+.modal__close {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  width: 38px; height: 38px; border-radius: var(--radius);
+  border: 1px solid var(--line-2); background: rgba(11,12,14,.75);
+  display: grid; place-items: center; cursor: pointer; color: var(--muted);
+  transition: color .25s, border-color .25s;
+}
+.modal__close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.6; }
+.modal__close:hover { color: var(--text); border-color: var(--accent); }
+.modal__media { margin: 0; background: #08090b; min-height: 360px; position: relative; }
+.modal__media img { width: 100%; height: 100%; object-fit: cover; }
+.modal__body { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; }
+.modal__title { font-size: clamp(20px, 1.8vw + 10px, 30px); margin: 12px 0 14px; }
+.modal__specs {
+  margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line);
+  display: grid; gap: 10px;
+}
+.modal__specs--2col { grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 24px; }
+.modal__specs div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 11.5px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.modal__specs--2col div { flex-direction: column; align-items: flex-start; gap: 4px; }
+.modal__specs dt { color: var(--dim); letter-spacing: .14em; font-size: 10px; }
+.modal__specs dd { margin: 0; color: var(--text); text-align: right; }
+.modal__specs--2col dd { text-align: left; font-size: 12px; }
+.modal__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+/* Reveal initial states (only when JS+GSAP active) */
+.js-anim .reveal-h, .js-anim .reveal { opacity: 0; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (min-width: 1100px) { .rail { display: flex; } }
+
+@media (max-width: 1100px) {
+  .cases__head { grid-template-columns: 1fr; gap: 18px; }
+  .case--wide, .case--tall { grid-column: span 6; }
+  .case--wide .case__media, .case--tall .case__media { aspect-ratio: 4 / 3; }
+  .case--feature { grid-template-columns: 1.3fr 1fr; }
+  .case__spec { margin-left: 0; }
+  .hud div { min-width: 0; padding: 9px 12px; }
+}
+
+@media (max-width: 900px) {
+  :root { --header-h: 60px; }
+  .nav { display: none; }
+  .header__cta { margin-left: auto; }
+
+  /* Dedicated sticky top fixture stage so scrolled text NEVER overlaps KOVA-01 */
+  .stage {
+    position: sticky; top: 0; z-index: 15;
+    height: clamp(260px, 44svh, 390px);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 18px 36px -6px rgba(11, 12, 14, .95);
+    overflow: hidden;
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.016) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.016) 1px, transparent 1px);
+    background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+  .stage__axis { left: 50%; }
+  .stage__axis::after { top: 58%; }
+  .lamp-wrap {
+    position: absolute;
+    top: 0;
+    bottom: 6px;
+    left: 0; right: 0;
+    padding: 0 12px;
+    z-index: 1;
+  }
+  .lamp { overflow: hidden; }
+  .co-t { font-size: 14.5px; }
+  .co-s { font-size: 11.5px; }
+  .hud { display: none; }
+
+  /* Non-overlapping panels flow cleanly below the sticky stage */
+  .panels { margin-top: 0; z-index: 2; pointer-events: auto; }
+  .panel {
+    min-height: 56svh;
+    align-items: flex-start;
+    padding: 26px var(--pad) 52px;
+    scroll-margin-top: clamp(264px, 45svh, 396px);
+  }
+  .panel--hero { min-height: 54svh; padding-top: 22px; }
+  .panel--long { min-height: 76svh; align-items: flex-start; }
+  .panel--long .panel__inner { position: static; top: auto; }
+  .panel__inner { width: 100%; max-width: 600px; margin: 0 auto; }
+
+  .h1 { margin: 10px 0 12px; font-size: clamp(22px, 5.4vw, 34px); line-height: 1.08; }
+  .h2 { margin: 10px 0 12px; font-size: clamp(20px, 4.8vw, 30px); line-height: 1.12; }
+  .lead { font-size: 14.5px; line-height: 1.55; }
+  .actions { margin-top: 20px; gap: 10px; }
+  .actions .btn { flex: 1 1 180px; --h: 48px; }
+  .specs { margin-top: 24px; grid-template-columns: repeat(2, 1fr); gap: 14px 16px; }
+  .specs li { padding: 12px 0 0; }
+  .specs li + li { padding-left: 0; border-left: 0; }
+  .specs li:nth-child(2n) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .scroll-hint { display: none; }
+  .photometry { margin-top: 16px; padding: 14px 16px; }
+  .photometry__vals b { font-size: 20px; }
+  .photometry__svg { max-height: 104px; }
+  .dimmer { margin-top: 10px; padding: 12px 14px 14px; }
+  .modes { margin-top: 18px; gap: 8px; }
+  .mode { min-height: 52px; padding: 8px 14px; grid-template-columns: 28px 24px 1fr auto; gap: 10px; }
+  .mode__sw { width: 26px; height: 26px; }
+  .readout { margin-top: 14px; }
+  .readout div { padding-top: 10px; }
+  .readout dd { font-size: 12.5px; }
+  .nodes { margin-top: 20px; }
+  .nodes li { padding: 11px 0; font-size: 13px; }
+
+  .cases__editorial { gap: 18px; }
+  .case--wide, .case--tall, .case--feature { grid-column: span 12; }
+  .case--feature { display: flex; flex-direction: column; }
+  .case--feature .case__info { border-left: 0; border-top: 1px solid var(--line); }
+  .case--wide .case__media, .case--feature .case__media { aspect-ratio: 16 / 10; }
+  .case--tall .case__media { aspect-ratio: 4 / 4.6; }
+
+  .modal__box--case { grid-template-columns: 1fr; }
+  .modal__media { min-height: 220px; max-height: 280px; }
+  .modal__specs--2col { grid-template-columns: 1fr; }
+
+  .request__grid { grid-template-columns: 1fr; }
+  .request__intro { position: static; }
+}
+
+@media (max-width: 640px) {
+  .field-row { grid-template-columns: 1fr; }
+  .header__cta { --h: 36px; padding: 0 12px; font-size: 10.5px; }
+  .logo__word span { display: none; }
+  .mode__spec { font-size: 10.5px; }
+  .readout { grid-template-columns: auto auto; }
+  .readout div:nth-child(3) { grid-column: span 2; padding-left: 0; border-left: 0; }
+  .perks li { grid-template-columns: 70px 1fr; }
+  .footer__grid { flex-direction: column; align-items: flex-start; }
+}
+
+/* Precision tuning for 375px viewports (e.g. 375x667 / 375x812) */
+@media (max-width: 420px) {
+  :root { --header-h: 54px; --pad: 16px; }
+  .stage { height: clamp(238px, 41svh, 326px); }
+  .lamp-wrap { top: 0; bottom: 4px; padding: 0 6px; }
+  .panel { padding: 20px var(--pad) 40px; scroll-margin-top: clamp(242px, 42svh, 330px); }
+  .eyebrow { font-size: 10px; letter-spacing: .09em; }
+  .h1 { font-size: 21px; margin: 8px 0 10px; }
+  .h2 { font-size: 19px; margin: 8px 0 10px; }
+  .lead { font-size: 13.5px; line-height: 1.5; }
+  .actions { margin-top: 16px; gap: 8px; }
+  .actions .btn { flex: 1 1 100%; --h: 44px; font-size: 12px; }
+  .specs { margin-top: 18px; gap: 10px 12px; }
+  .specs b { font-size: 15px; }
+  .mode { min-height: 48px; padding: 8px 12px; grid-template-columns: 24px 20px 1fr auto; gap: 8px; }
+  .mode__sw { width: 24px; height: 24px; }
+  .mode__name { font-size: 12.5px; }
+  .mode__spec { font-size: 10px; }
+  .co-t { font-size: 15px; }
+  .co-s { font-size: 11.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  :root { transition: none; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><i></i></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="KOVA LIGHT — на главную">
+        <span class="logo__mark" aria-hidden="true"><i></i></span>
+        <span class="logo__word">KOVA<span>LIGHT</span></span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#p2">Геометрия</a>
+        <a href="#p3">Конфигуратор</a>
+        <a href="#p4">Анатомия</a>
+        <a href="#cases">Кейсы</a>
+      </nav>
+      <a class="btn btn--sm btn--ghost header__cta" href="#request">Рассчитать свет</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ STORY: 4 sticky screens ============ -->
+    <section class="story" id="top" aria-label="KOVA-01">
+      <div class="stage" aria-hidden="false">
+        <div class="stage__axis" aria-hidden="true"></div>
+
+        <div class="lamp-wrap">
+          <svg class="lamp" id="lamp" viewBox="100 60 500 760" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="lampTitle lampDesc">
+            <title id="lampTitle">Подвесной светильник KOVA-01</title>
+            <desc id="lampDesc">Цилиндрический корпус из анодированного металла с тремя лепестками-отражателями, радиатором, LED-матрицей и оптической линзой.</desc>
+            <defs>
+              <!-- Multi-stop cylindrical metal gradients (driven by CSS tokens) -->
+              <linearGradient id="gMetal" gradientUnits="userSpaceOnUse" x1="302" y1="0" x2="398" y2="0">
+                <stop offset="0" class="s-edge" />
+                <stop offset=".028" class="s-rim" />
+                <stop offset=".075" class="s-dark" />
+                <stop offset=".16" class="s-mid" />
+                <stop offset=".235" class="s-hi" />
+                <stop offset=".27" class="s-spec" />
+                <stop offset=".305" class="s-hi" />
+                <stop offset=".41" class="s-mid" />
+                <stop offset=".57" class="s-dark" />
+                <stop offset=".72" class="s-edge" />
+                <stop offset=".84" class="s-mid2" />
+                <stop offset=".935" class="s-hi" />
+                <stop offset=".972" class="s-rim" />
+                <stop offset="1" class="s-edge" />
+              </linearGradient>
+              <linearGradient id="gCap" href="#gMetal" x1="298" x2="402" />
+              <linearGradient id="gCanopy" href="#gMetal" x1="290" x2="410" />
+
+              <!-- Curved petal gradients with crisp specular bands & bevel rim highlights -->
+              <linearGradient id="gPetalL" gradientUnits="userSpaceOnUse" x1="302" y1="0" x2="333" y2="0">
+                <stop offset="0" class="s-edge" />
+                <stop offset=".06" class="s-rim" />
+                <stop offset=".16" class="s-dark" />
+                <stop offset=".42" class="s-mid" />
+                <stop offset=".60" class="s-hi" />
+                <stop offset=".69" class="s-spec" />
+                <stop offset=".78" class="s-hi" />
+                <stop offset=".92" class="s-mid" />
+                <stop offset="1" class="s-edge" />
+              </linearGradient>
+              <linearGradient id="gPetalR" gradientUnits="userSpaceOnUse" x1="367" y1="0" x2="398" y2="0">
+                <stop offset="0" class="s-edge" />
+                <stop offset=".12" class="s-dark" />
+                <stop offset=".36" class="s-mid2" />
+                <stop offset=".62" class="s-hi" />
+                <stop offset=".74" class="s-spec" />
+                <stop offset=".84" class="s-hi" />
+                <stop offset=".94" class="s-rim" />
+                <stop offset="1" class="s-edge" />
+              </linearGradient>
+
+              <!-- Vertical occlusion & inner shadows for 3D cylindrical volume -->
+              <linearGradient id="gVShade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#000" stop-opacity=".68" />
+                <stop offset=".09" stop-color="#000" stop-opacity=".14" />
+                <stop offset=".25" stop-color="#000" stop-opacity="0" />
+                <stop offset=".84" stop-color="#000" stop-opacity=".06" />
+                <stop offset=".96" stop-color="#000" stop-opacity=".42" />
+                <stop offset="1" stop-color="#000" stop-opacity=".65" />
+              </linearGradient>
+              <linearGradient id="gCapShade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".14" />
+                <stop offset=".08" stop-color="#000" stop-opacity="0" />
+                <stop offset=".75" stop-color="#000" stop-opacity=".08" />
+                <stop offset=".92" stop-color="#000" stop-opacity=".48" />
+                <stop offset="1" stop-color="#000" stop-opacity=".75" />
+              </linearGradient>
+              <linearGradient id="gCapTop" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" class="s-edge" />
+                <stop offset=".28" class="s-mid" />
+                <stop offset=".5" class="s-dark" />
+                <stop offset=".8" class="s-mid2" />
+                <stop offset="1" class="s-edge" />
+              </linearGradient>
+              <linearGradient id="gRimV" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                <stop offset=".12" stop-color="#fff" stop-opacity=".42" />
+                <stop offset=".5" stop-color="#fff" stop-opacity=".22" />
+                <stop offset=".88" stop-color="#fff" stop-opacity=".35" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="gCavity" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#000" stop-opacity=".95" />
+                <stop offset=".18" stop-color="#060709" stop-opacity=".85" />
+                <stop offset=".5" stop-color="#0b0d10" stop-opacity=".65" />
+                <stop offset=".82" stop-color="#060709" stop-opacity=".85" />
+                <stop offset="1" stop-color="#000" stop-opacity=".95" />
+              </linearGradient>
+              <linearGradient id="gInner" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#000" />
+                <stop offset=".45" class="s-dark" />
+                <stop offset=".65" class="s-mid" />
+                <stop offset="1" stop-color="#000" />
+              </linearGradient>
+              <linearGradient id="gFace" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#000" />
+                <stop offset=".25" class="s-dark" />
+                <stop offset=".65" class="s-mid" />
+                <stop offset=".92" class="s-hi" />
+                <stop offset="1" class="s-spec" />
+              </linearGradient>
+              <linearGradient id="gFaceR" href="#gFace" x1="1" x2="0" />
+              <linearGradient id="gRear" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#000" />
+                <stop offset=".6" class="s-dark" />
+                <stop offset="1" class="s-mid" />
+              </linearGradient>
+              <linearGradient id="gAlu" gradientUnits="userSpaceOnUse" x1="310" y1="0" x2="390" y2="0">
+                <stop offset="0" stop-color="#111316" />
+                <stop offset=".06" stop-color="#585e68" />
+                <stop offset=".24" stop-color="#69707a" />
+                <stop offset=".36" stop-color="#d2d7de" />
+                <stop offset=".42" stop-color="#8b929c" />
+                <stop offset=".64" stop-color="#3a3f46" />
+                <stop offset=".88" stop-color="#6b717c" />
+                <stop offset="1" stop-color="#0d0e10" />
+              </linearGradient>
+              <linearGradient id="gShade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#000" stop-opacity=".86" />
+                <stop offset=".26" stop-color="#000" stop-opacity="0" />
+                <stop offset=".72" stop-color="#000" stop-opacity=".14" />
+                <stop offset="1" stop-color="#000" stop-opacity=".88" />
+              </linearGradient>
+
+              <!-- Multi-layer atmospheric conical & radial light gradients -->
+              <linearGradient id="gConeCore" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="cc0" />
+                <stop offset=".22" class="cc1" />
+                <stop offset=".62" class="cc2" />
+                <stop offset="1" class="c2" />
+              </linearGradient>
+              <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="c0" />
+                <stop offset=".32" class="c1" />
+                <stop offset=".72" class="c1b" />
+                <stop offset="1" class="c2" />
+              </linearGradient>
+              <radialGradient id="gConeWide" cx=".5" cy="0" r=".95" fx=".5" fy="0">
+                <stop offset="0" class="cw0" />
+                <stop offset=".38" class="cw1" />
+                <stop offset=".75" class="cw2" />
+                <stop offset="1" class="c2" />
+              </radialGradient>
+              <radialGradient id="gPool">
+                <stop offset="0" class="p0" />
+                <stop offset=".5" class="p0b" />
+                <stop offset="1" class="p1" />
+              </radialGradient>
+              <radialGradient id="gPoolCore">
+                <stop offset="0" class="pc0" />
+                <stop offset=".55" class="p0b" />
+                <stop offset="1" class="p1" />
+              </radialGradient>
+              <radialGradient id="gHaze" cx=".5" cy=".5" r=".5">
+                <stop offset="0" class="hz0" />
+                <stop offset=".35" class="hz1" />
+                <stop offset=".7" class="hz2" />
+                <stop offset="1" class="b1" />
+              </radialGradient>
+              <radialGradient id="gBack">
+                <stop offset="0" class="b0" />
+                <stop offset=".55" class="b0b" />
+                <stop offset="1" class="b1" />
+              </radialGradient>
+              <radialGradient id="gLens" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#fff" />
+                <stop offset=".42" class="lz" />
+                <stop offset=".82" class="lz2" />
+                <stop offset="1" stop-color="#050505" />
+              </radialGradient>
+              <linearGradient id="gDiff" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="d0" />
+                <stop offset=".28" class="d1" />
+                <stop offset=".78" class="d1" />
+                <stop offset="1" class="d0" />
+              </linearGradient>
+              <linearGradient id="gLed" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ece8de" />
+                <stop offset=".5" stop-color="#bbb6ab" />
+                <stop offset="1" stop-color="#7c786e" />
+              </linearGradient>
+
+              <filter id="fGlow" x="-200%" y="-50%" width="500%" height="200%"><feGaussianBlur stdDeviation="4.5" /></filter>
+              <filter id="fGlowL" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="11" /></filter>
+              <filter id="fHaze" x="-150%" y="-120%" width="400%" height="340%"><feGaussianBlur stdDeviation="24" /></filter>
+              <filter id="fBeamCore" x="-40%" y="-5%" width="180%" height="120%"><feGaussianBlur stdDeviation="8" /></filter>
+              <filter id="fBeam" x="-45%" y="-5%" width="190%" height="120%"><feGaussianBlur stdDeviation="16" /></filter>
+              <filter id="fBeamWide" x="-55%" y="-10%" width="210%" height="130%"><feGaussianBlur stdDeviation="30" /></filter>
+              <filter id="fShadow" x="-60%" y="-30%" width="220%" height="160%"><feGaussianBlur stdDeviation="16" /></filter>
+              <filter id="fBrush" x="0" y="0" width="1" height="1">
+                <feTurbulence type="fractalNoise" baseFrequency="1.15 0.012" numOctaves="2" seed="7" />
+                <feColorMatrix type="saturate" values="0" />
+                <feComponentTransfer><feFuncA type="table" tableValues="0 0.9" /></feComponentTransfer>
+              </filter>
+
+              <pattern id="pFins" width="5" height="10" patternUnits="userSpaceOnUse">
+                <rect width="5" height="10" fill="rgba(0,0,0,.55)" />
+                <rect x="1" width="2.2" height="10" fill="rgba(255,255,255,.18)" />
+              </pattern>
+
+              <clipPath id="cPetalL"><path d="M302,384 L333,384 L333,668.4 Q315,667.5 302,660 Z" /></clipPath>
+              <clipPath id="cPetalR"><path d="M367,384 L398,384 L398,660 Q385,667.5 367,668.4 Z" /></clipPath>
+              <clipPath id="cCore"><path d="M335,384 L365,384 L365,668.9 Q350,669.8 335,668.9 Z" /></clipPath>
+              <clipPath id="cCap"><path d="M298,300 A52,9 0 0 0 402,300 L402,380 A52,9 0 0 1 298,380 Z" /></clipPath>
+            </defs>
+
+            <!-- Back wall: ambient spill + soft object shadow -->
+            <g id="backdrop">
+              <ellipse id="backLight" cx="350" cy="480" rx="340" ry="400" fill="url(#gBack)" />
+              <g id="wallShadow" filter="url(#fShadow)" opacity=".72">
+                <rect x="296" y="296" width="108" height="88" rx="6" fill="#000" />
+                <rect x="300" y="380" width="100" height="290" rx="8" fill="#000" />
+              </g>
+            </g>
+
+            <!-- Atmospheric multi-layer light beam (screen blend, geometry generated in JS) -->
+            <g id="beam" class="beam">
+              <ellipse id="pool" cx="350" cy="800" rx="220" ry="30" fill="url(#gPool)" />
+              <ellipse id="poolCore" cx="350" cy="800" rx="110" ry="15" fill="url(#gPoolCore)" />
+              <!-- Layer 1: wide atmospheric radial scatter -->
+              <g filter="url(#fBeamWide)">
+                <path id="cone0" fill="url(#gConeWide)" opacity=".34" />
+                <path id="cone1" fill="url(#gConeWide)" opacity=".26" />
+              </g>
+              <!-- Layer 2: mid volumetric beam -->
+              <g filter="url(#fBeam)">
+                <path id="cone2" fill="url(#gCone)" opacity=".22" />
+                <path id="cone3" fill="url(#gCone)" opacity=".24" />
+                <path id="cone4" fill="url(#gCone)" opacity=".26" />
+              </g>
+              <!-- Layer 3: tight bright core shaft -->
+              <g filter="url(#fBeamCore)">
+                <path id="cone5" fill="url(#gConeCore)" opacity=".28" />
+                <path id="cone6" fill="url(#gConeCore)" opacity=".42" />
+              </g>
+              <!-- Soft aperture bloom at lens -->
+              <ellipse id="lensBloom" cx="350" cy="666" rx="54" ry="20" fill="url(#gHaze)" filter="url(#fGlowL)" opacity=".55" />
+            </g>
+
+            <!-- ===== Object rig ===== -->
+            <g id="rig">
+              <!-- Ceiling canopy -->
+              <g id="canopy">
+                <path d="M290,-60 L410,-60 L410,8 A60,8 0 0 1 290,8 Z" fill="url(#gCanopy)" />
+                <ellipse cx="350" cy="8" rx="60" ry="8" fill="#0d0e10" stroke="rgba(255,255,255,.12)" stroke-width=".8" />
+                <ellipse cx="350" cy="8" rx="8" ry="1.6" fill="#000" />
+              </g>
+              <!-- Suspension -->
+              <g id="cables" stroke-linecap="round">
+                <line id="cableL" x1="318" y1="8" x2="318" y2="293" stroke="#6b7078" stroke-width=".9" />
+                <line id="cableR" x1="382" y1="8" x2="382" y2="293" stroke="#6b7078" stroke-width=".9" />
+                <line id="cableC" x1="350" y1="8" x2="350" y2="284" stroke="#24262a" stroke-width="2.6" />
+              </g>
+
+              <!-- Shell: back layer -->
+              <g id="shellBack">
+                <path id="petalRear" d="M304,386 L396,386 L398,660 Q350,678 302,660 Z" fill="url(#gRear)" />
+                <rect id="interior" x="303" y="386" width="94" height="276" fill="url(#gCavity)" />
+                <rect id="interiorGlow" x="303" y="420" width="94" height="230" fill="url(#gDiff)" opacity="0" />
+              </g>
+
+              <!-- NODE 02: passive radiator -->
+              <g id="nRad">
+                <rect x="310" y="392" width="80" height="128" fill="url(#gAlu)" />
+                <rect x="310" y="392" width="80" height="128" fill="url(#pFins)" />
+                <rect x="310" y="392" width="80" height="128" fill="url(#gShade)" />
+                <ellipse cx="350" cy="521" rx="43" ry="7.5" fill="#1b1d20" stroke="#6b717a" stroke-width=".7" />
+                <ellipse cx="350" cy="519" rx="40" ry="6" fill="#2b2e33" />
+                <ellipse cx="350" cy="392" rx="40" ry="6.5" fill="#2c3035" stroke="#8a9099" stroke-width=".6" />
+                <ellipse cx="350" cy="392" rx="12" ry="2.2" fill="#0b0c0e" />
+              </g>
+
+              <!-- NODE 03: LED matrix Bridgelux -->
+              <g id="nLed">
+                <ellipse cx="350" cy="632" rx="38" ry="8.5" fill="#4a4741" />
+                <ellipse cx="350" cy="628.5" rx="38" ry="8.5" fill="url(#gLed)" stroke="rgba(255,255,255,.3)" stroke-width=".5" />
+                <g id="ledDots"></g>
+                <ellipse id="ledGlow" class="glow-fill" cx="350" cy="627" rx="44" ry="16" filter="url(#fGlowL)" opacity="0" />
+              </g>
+
+              <!-- Shell: front layer -->
+              <g id="shellFront">
+                <!-- Diffuser columns -->
+                <g id="diffuser" opacity="0">
+                  <rect class="glow-fill" x="309" y="470" width="20" height="150" rx="6" filter="url(#fGlowL)" opacity=".8" />
+                  <rect class="glow-fill" x="371" y="470" width="20" height="150" rx="6" filter="url(#fGlowL)" opacity=".8" />
+                  <rect x="312" y="476" width="14" height="140" rx="5" fill="url(#gDiff)" />
+                  <rect x="374" y="476" width="14" height="140" rx="5" fill="url(#gDiff)" />
+                  <rect x="317.5" y="490" width="3" height="112" rx="1.5" fill="#fff" opacity=".85" />
+                  <rect x="379.5" y="490" width="3" height="112" rx="1.5" fill="#fff" opacity=".85" />
+                  <rect x="309" y="472" width="20" height="3" fill="#1a1c1f" />
+                  <rect x="371" y="472" width="20" height="3" fill="#1a1c1f" />
+                  <rect x="309" y="617" width="20" height="3" fill="#1a1c1f" />
+                  <rect x="371" y="617" width="20" height="3" fill="#1a1c1f" />
+                </g>
+
+                <!-- Hinge struts -->
+                <g id="struts" opacity="0">
+                  <g id="strutL">
+                    <line class="strut-o" x1="320" y1="632" x2="250" y2="560" />
+                    <line class="strut-i" x1="320" y1="632" x2="250" y2="560" />
+                    <circle class="strut-j" cx="320" cy="632" r="3.4" />
+                    <circle class="strut-j" cx="250" cy="560" r="3.4" />
+                  </g>
+                  <g id="strutR">
+                    <line class="strut-o" x1="380" y1="632" x2="450" y2="560" />
+                    <line class="strut-i" x1="380" y1="632" x2="450" y2="560" />
+                    <circle class="strut-j" cx="380" cy="632" r="3.4" />
+                    <circle class="strut-j" cx="450" cy="560" r="3.4" />
+                  </g>
+                </g>
+
+                <!-- Core front segment with light slit -->
+                <g id="core">
+                  <rect x="330" y="384" width="40" height="285" fill="#030304" />
+                  <path d="M335,384 L365,384 L365,668.9 Q350,669.8 335,668.9 Z" fill="url(#gMetal)" />
+                  <rect class="brush" x="300" y="380" width="100" height="300" filter="url(#fBrush)" clip-path="url(#cCore)" />
+                  <rect x="335" y="384" width="30" height="286" fill="url(#gVShade)" clip-path="url(#cCore)" />
+                  <line x1="335.6" y1="388" x2="335.6" y2="668" stroke="url(#gRimV)" stroke-width=".9" opacity=".65" />
+                  <line x1="364.4" y1="388" x2="364.4" y2="668" stroke="#000" stroke-opacity=".7" stroke-width="1" />
+                  <rect x="347.4" y="462" width="5.2" height="146" rx="2.6" fill="#000" opacity=".9" />
+                  <rect id="slitGlow" class="glow-fill" x="342" y="465" width="16" height="140" rx="8" filter="url(#fGlow)" />
+                  <rect id="slit" class="slit" x="349.1" y="468" width="1.8" height="134" rx=".9" />
+                  <circle cx="350" cy="420" r="1.6" fill="#000" opacity=".82" stroke="rgba(255,255,255,.14)" stroke-width=".45" />
+                  <circle cx="350" cy="640" r="1.6" fill="#000" opacity=".82" stroke="rgba(255,255,255,.14)" stroke-width=".45" />
+                </g>
+
+                <!-- Petal L (strictly pivots around upper hinge 327.5, 389) -->
+                <g id="petalL" class="petal">
+                  <path d="M302,384 L333,384 L333,668.4 Q315,667.5 302,660 Z" fill="url(#gPetalL)" />
+                  <rect class="brush" x="298" y="380" width="40" height="300" filter="url(#fBrush)" clip-path="url(#cPetalL)" />
+                  <rect x="302" y="384" width="31" height="285" fill="url(#gVShade)" clip-path="url(#cPetalL)" />
+                  <path class="face" id="faceL" d="M333,392 L333,668 Z" fill="url(#gFace)" />
+                  <path class="face-glow glow-fill" id="faceGL" d="M333,392 L333,668 Z" opacity="0" />
+                  <path class="lip" d="M302,660 Q316,653 333,655.5 L333,668.4 Q315,667.5 302,660 Z" fill="url(#gInner)" opacity="0" />
+                  <!-- Crisp chamfer & inner shadow seams -->
+                  <line x1="302.7" y1="388" x2="302.7" y2="659" stroke="url(#gRimV)" stroke-width="1.15" />
+                  <line x1="331.8" y1="386" x2="331.8" y2="668" stroke="url(#gRimV)" stroke-width=".85" opacity=".55" />
+                  <line x1="332.8" y1="384" x2="332.8" y2="668" stroke="#000" stroke-opacity=".82" stroke-width="1.1" />
+                  <g fill="#050507" stroke="rgba(255,255,255,.15)" stroke-width=".45">
+                    <circle cx="317" cy="430" r="1.55" /><circle cx="317" cy="456" r="1.55" />
+                    <circle cx="317" cy="596" r="1.55" /><circle cx="317" cy="622" r="1.55" />
+                  </g>
+                  <!-- Upper mounting hinge knuckle & pivot pin at exact transform-origin (327.5, 389) -->
+                  <g class="hinge-pin">
+                    <circle cx="327.5" cy="389" r="3.6" fill="#090a0c" stroke="var(--m-hi)" stroke-opacity=".55" stroke-width=".75" />
+                    <circle cx="327.5" cy="389" r="1.5" fill="var(--m-spec)" opacity=".7" />
+                  </g>
+                </g>
+
+                <!-- Petal R (strictly pivots around upper hinge 372.5, 389) -->
+                <g id="petalR" class="petal">
+                  <path d="M367,384 L398,384 L398,660 Q385,667.5 367,668.4 Z" fill="url(#gPetalR)" />
+                  <rect class="brush" x="362" y="380" width="40" height="300" filter="url(#fBrush)" clip-path="url(#cPetalR)" />
+                  <rect x="367" y="384" width="31" height="285" fill="url(#gVShade)" clip-path="url(#cPetalR)" />
+                  <path class="face" id="faceR" d="M367,392 L367,668 Z" fill="url(#gFaceR)" />
+                  <path class="face-glow glow-fill" id="faceGR" d="M367,392 L367,668 Z" opacity="0" />
+                  <path class="lip" d="M398,660 Q384,653 367,655.5 L367,668.4 Q385,667.5 398,660 Z" fill="url(#gInner)" opacity="0" />
+                  <!-- Crisp chamfer & inner shadow seams -->
+                  <line x1="397.3" y1="388" x2="397.3" y2="659" stroke="url(#gRimV)" stroke-width="1.15" />
+                  <line x1="368.2" y1="386" x2="368.2" y2="668" stroke="url(#gRimV)" stroke-width=".85" opacity=".45" />
+                  <line x1="367.2" y1="384" x2="367.2" y2="668" stroke="#000" stroke-opacity=".82" stroke-width="1.1" />
+                  <g fill="#050507" stroke="rgba(255,255,255,.15)" stroke-width=".45">
+                    <circle cx="383" cy="430" r="1.55" /><circle cx="383" cy="456" r="1.55" />
+                    <circle cx="383" cy="596" r="1.55" /><circle cx="383" cy="622" r="1.55" />
+                  </g>
+                  <!-- Upper mounting hinge knuckle & pivot pin at exact transform-origin (372.5, 389) -->
+                  <g class="hinge-pin">
+                    <circle cx="372.5" cy="389" r="3.6" fill="#090a0c" stroke="var(--m-hi)" stroke-opacity=".55" stroke-width=".75" />
+                    <circle cx="372.5" cy="389" r="1.5" fill="var(--m-spec)" opacity=".7" />
+                  </g>
+                </g>
+
+                <!-- Atmospheric luminous haze wrapping diffuser & slit (screen blend) -->
+                <g id="diffuserHaze" class="beam" pointer-events="none">
+                  <ellipse id="hazeCore" cx="350" cy="542" rx="76" ry="118" fill="url(#gHaze)" filter="url(#fHaze)" opacity=".18" />
+                  <ellipse id="hazeWide" cx="350" cy="548" rx="135" ry="150" fill="url(#gHaze)" filter="url(#fHaze)" opacity="0" />
+                </g>
+              </g>
+
+              <!-- NODE 04: optical lens -->
+              <g id="nLens">
+                <ellipse cx="350" cy="662" rx="44" ry="8.6" fill="#0a0b0c" stroke="var(--m-hi)" stroke-opacity=".45" stroke-width="1" class="lens-ring" />
+                <ellipse cx="350" cy="662.4" rx="40" ry="7.4" fill="none" stroke="#000" stroke-width="1.2" />
+                <ellipse id="lensGlow" cx="350" cy="662.6" rx="34" ry="6" fill="url(#gLens)" />
+                <ellipse cx="341" cy="661" rx="11" ry="1.4" fill="#fff" opacity=".35" />
+              </g>
+
+              <!-- NODE 01: ceiling mount / driver housing -->
+              <g id="nMount">
+                <ellipse cx="350" cy="300" rx="52" ry="9" fill="url(#gCapTop)" stroke="rgba(255,255,255,.22)" stroke-width=".7" />
+                <rect x="345" y="282" width="10" height="22" fill="url(#gCap)" />
+                <ellipse cx="350" cy="282" rx="5" ry="1.3" fill="#4a4f58" stroke="rgba(255,255,255,.25)" stroke-width=".4" />
+                <path d="M298,300 A52,9 0 0 0 402,300 L402,380 A52,9 0 0 1 298,380 Z" fill="url(#gCap)" />
+                <rect class="brush" x="296" y="290" width="108" height="100" filter="url(#fBrush)" clip-path="url(#cCap)" />
+                <rect x="298" y="300" width="104" height="90" fill="url(#gCapShade)" clip-path="url(#cCap)" />
+                <!-- Crisp cylinder rim specular highlights & machined chamfer grooves -->
+                <line x1="298.8" y1="302" x2="298.8" y2="379" stroke="url(#gRimV)" stroke-width="1.2" />
+                <line x1="401.2" y1="302" x2="401.2" y2="379" stroke="url(#gRimV)" stroke-width="1.2" />
+                <path d="M298,300 A52,9 0 0 0 402,300" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="1.05" />
+                <path d="M298,371.6 A52,9 0 0 0 402,371.6" fill="none" stroke="#000" stroke-opacity=".75" stroke-width="1.2" />
+                <path d="M298,373 A52,9 0 0 0 402,373" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".85" />
+                <path d="M298,380 A52,9 0 0 0 402,380" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="1.1" />
+                <g id="mountPins" opacity="0" stroke="#8a9099" stroke-width="1.4">
+                  <line x1="316" y1="386" x2="316" y2="398" /><line x1="384" y1="386" x2="384" y2="398" />
+                  <line x1="350" y1="389" x2="350" y2="402" />
+                </g>
+              </g>
+
+              <!-- Engineering callouts -->
+              <g id="callouts" class="callouts">
+                <g class="co" id="co1">
+                  <path d="M404,340 L436,318 L566,318" pathLength="1" />
+                  <circle cx="404" cy="340" r="2.6" />
+                  <text class="co-t" x="440" y="310">01 · КРЕПЛЕНИЕ</text>
+                  <text class="co-s" x="440" y="333">DRIVER 36W · Ø104</text>
+                </g>
+                <g class="co" id="co2">
+                  <path d="M308,440 L276,416 L136,416" pathLength="1" />
+                  <circle cx="308" cy="440" r="2.6" />
+                  <text class="co-t" x="272" y="408" text-anchor="end">02 · РАДИАТОР</text>
+                  <text class="co-s" x="272" y="431" text-anchor="end">AL 6063 · 48 РЁБЕР</text>
+                </g>
+                <g class="co" id="co3">
+                  <path d="M390,628 L424,604 L566,604" pathLength="1" />
+                  <circle cx="390" cy="628" r="2.6" />
+                  <text class="co-t" x="428" y="596">03 · LED BRIDGELUX</text>
+                  <text class="co-s" x="428" y="619">COB · 3400 lm · CRI 97</text>
+                </g>
+                <g class="co" id="co4">
+                  <path d="M306,664 L276,688 L136,688" pathLength="1" />
+                  <circle cx="306" cy="664" r="2.6" />
+                  <text class="co-t" x="272" y="680" text-anchor="end">04 · ОПТИКА</text>
+                  <text class="co-s" x="272" y="703" text-anchor="end">PMMA · 15°–110°</text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- HUD -->
+        <dl class="hud mono" aria-live="polite">
+          <div><dt>MODE</dt><dd id="hudMode">STANDBY</dd></div>
+          <div><dt>CCT</dt><dd id="hudCct">3000K</dd></div>
+          <div><dt>BEAM</dt><dd id="hudBeam">015°</dd></div>
+          <div><dt>FLUX</dt><dd id="hudFlux">3100 lm</dd></div>
+        </dl>
+
+        <nav class="rail mono" aria-label="Этапы">
+          <a href="#top" class="is-active" data-rail="0"><span>01</span><i></i></a>
+          <a href="#p2" data-rail="1"><span>02</span><i></i></a>
+          <a href="#p3" data-rail="2"><span>03</span><i></i></a>
+          <a href="#p4" data-rail="3"><span>04</span><i></i></a>
+        </nav>
+      </div>
+
+      <div class="panels">
+        <!-- 01 HERO -->
+        <article class="panel panel--hero" id="p1" data-step="0">
+          <div class="panel__inner">
+            <p class="eyebrow mono reveal-h">KOVA LIGHT — KOVA-01 <span>//</span> ARCHITECTURAL MODULAR SYSTEM</p>
+            <h1 class="h1">
+              <span class="line"><span class="reveal-h">Свет, который</span></span>
+              <span class="line"><span class="reveal-h">меняет форму</span></span>
+              <span class="line"><span class="reveal-h accent-text">пространства</span></span>
+            </h1>
+            <p class="lead reveal-h">Модульный подвесной светильник с тремя лепестками-отражателями. В покое — матовый монолит. В работе — управляемая геометрия света.</p>
+            <div class="actions reveal-h">
+              <a class="btn btn--primary" href="#request">Рассчитать свет <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+              <a class="btn btn--ghost" href="#p2">Смотреть трансформацию</a>
+            </div>
+            <ul class="specs mono reveal-h">
+              <li><b>2700–6000</b><span>K · CCT</span></li>
+              <li><b>3400</b><span>lm · FLUX</span></li>
+              <li><b>97</b><span>CRI · Ra</span></li>
+              <li><b>15–110</b><span>° · BEAM</span></li>
+            </ul>
+          </div>
+          <div class="scroll-hint mono" aria-hidden="true"><i></i>SCROLL</div>
+        </article>
+
+        <!-- 02 TRANSFORM -->
+        <article class="panel" id="p2" data-step="1">
+          <div class="panel__inner reveal">
+            <p class="eyebrow mono"><span class="idx">02</span> EXPANDED // GEOMETRY</p>
+            <h2 class="h2">Три лепестка.<br />Один жест.</h2>
+            <p class="lead">Лепестки-отражатели раскрываются на шарнирах из нержавеющей стали и обнажают внутренний диффузор. Пучок плавно расширяется — от акцентного луча до мягкого общего света.</p>
+            <div class="photometry glow" aria-hidden="true">
+              <div class="photometry__head mono">
+                <span>IES // C0–C180</span>
+                <div class="photometry__vals">
+                  <b id="beamVal">015°</b>
+                  <span id="luxVal">4200 lx</span>
+                </div>
+              </div>
+              <svg class="photometry__svg" viewBox="0 0 280 132" preserveAspectRatio="xMidYMin meet">
+                <defs>
+                  <radialGradient id="gIes" cx=".5" cy="0" r=".95">
+                    <stop offset="0" class="hz0" />
+                    <stop offset=".6" class="hz1" />
+                    <stop offset="1" class="c2" />
+                  </radialGradient>
+                </defs>
+                <!-- Polar grid -->
+                <g class="ies-grid">
+                  <path d="M140,12 L140,118" />
+                  <path d="M140,12 L24,118" />
+                  <path d="M140,12 L256,118" />
+                  <path d="M140,12 L78,118" />
+                  <path d="M140,12 L202,118" />
+                  <path d="M106,12 A34,34 0 0 0 174,12" />
+                  <path d="M72,12 A68,68 0 0 0 208,12" />
+                  <path d="M38,12 A102,102 0 0 0 242,12" />
+                  <line x1="20" y1="12" x2="260" y2="12" />
+                </g>
+                <g class="ies-lbl mono">
+                  <text x="140" y="128" text-anchor="middle">0°</text>
+                  <text x="74" y="128" text-anchor="middle">30°</text>
+                  <text x="206" y="128" text-anchor="middle">30°</text>
+                  <text x="24" y="128" text-anchor="middle">60°</text>
+                  <text x="256" y="128" text-anchor="middle">60°</text>
+                </g>
+                <!-- Live morphing candela curve -->
+                <path id="iesCurve" class="ies-curve" d="M140,12 C143,40 152,96 140,114 C128,96 137,40 140,12 Z" fill="url(#gIes)" />
+                <circle cx="140" cy="12" r="2.5" class="ies-origin" />
+              </svg>
+              <div class="beam-meter__bar"><i id="beamBar"></i></div>
+              <div class="photometry__foot mono">
+                <span>H = 2.0 M</span>
+                <span id="diamVal">Ø 0.5 M</span>
+                <span>UGR &lt; 16</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 CONFIGURATOR -->
+        <article class="panel" id="p3" data-step="2">
+          <div class="panel__inner reveal">
+            <p class="eyebrow mono"><span class="idx">03</span> SPECTRUM // 2700K–6000K</p>
+            <h2 class="h2">Металл и свет —<br />в одном сценарии</h2>
+            <p class="lead">Выберите режим: финиш корпуса и цветовая температура меняются синхронно, как в реальном проекте.</p>
+            <div class="modes" role="group" aria-label="Режимы освещения">
+              <button class="mode glow" type="button" data-mode="carbon" aria-pressed="false">
+                <span class="mode__sw mode__sw--carbon" aria-hidden="true"></span>
+                <span class="mode__idx mono">01</span>
+                <span class="mode__name">Утро</span>
+                <span class="mode__spec mono">6000K / КАРБОН</span>
+              </button>
+              <button class="mode glow" type="button" data-mode="titan" aria-pressed="false">
+                <span class="mode__sw mode__sw--titan" aria-hidden="true"></span>
+                <span class="mode__idx mono">02</span>
+                <span class="mode__name">День</span>
+                <span class="mode__spec mono">4000K / ТИТАН</span>
+              </button>
+              <button class="mode glow" type="button" data-mode="brass" aria-pressed="false">
+                <span class="mode__sw mode__sw--brass" aria-hidden="true"></span>
+                <span class="mode__idx mono">03</span>
+                <span class="mode__name">Вечер</span>
+                <span class="mode__spec mono">2700K / ЛАТУНЬ</span>
+              </button>
+            </div>
+            <div class="dimmer glow">
+              <div class="dimmer__head mono">
+                <label for="dimSlider">DALI-2 // ДИММЕР</label>
+                <b id="dimVal">100%</b>
+              </div>
+              <div class="dimmer__track">
+                <input id="dimSlider" type="range" min="10" max="100" step="1" value="100" aria-label="Яркость светильника в процентах" />
+              </div>
+            </div>
+            <dl class="readout mono">
+              <div><dt>CCT</dt><dd id="roCct">3000K</dd></div>
+              <div><dt>FLUX</dt><dd id="roFlux">3100 lm</dd></div>
+              <div><dt>FINISH</dt><dd id="roFinish">МАТОВЫЙ ЧЁРНЫЙ</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <!-- 04 EXPLODED -->
+        <article class="panel panel--long" id="p4" data-step="3">
+          <div class="panel__inner reveal">
+            <p class="eyebrow mono"><span class="idx">04</span> EXPLODED // MODULAR ANATOMY</p>
+            <h2 class="h2">Четыре узла.<br />Ноль компромиссов.</h2>
+            <p class="lead">Каждый модуль обслуживается отдельно: заменить драйвер или оптику можно за минуты, не снимая светильник с подвеса.</p>
+            <ol class="nodes" aria-label="Узлы конструкции — наведите или нажмите для выделения">
+              <li><button type="button" class="node-btn" data-node="1"><span>01</span><strong>Потолочное крепление</strong><em>DRIVER 36W · DALI-2</em></button></li>
+              <li><button type="button" class="node-btn" data-node="2"><span>02</span><strong>Пассивный радиатор</strong><em>AL 6063 · Tj &lt; 65°C</em></button></li>
+              <li><button type="button" class="node-btn" data-node="3"><span>03</span><strong>LED-матрица Bridgelux</strong><em>COB · L90 &gt; 60 000 ч</em></button></li>
+              <li><button type="button" class="node-btn" data-node="4"><span>04</span><strong>Оптическая линза</strong><em>PMMA · UGR &lt; 16</em></button></li>
+            </ol>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SEAMLESS ARCHITECTURAL BRIDGE + CASES ============ -->
+    <section class="section cases" id="cases" aria-labelledby="casesTitle">
+      <div class="bridge" aria-hidden="true">
+        <span class="bridge__line"></span>
+        <span class="bridge__dot"></span>
+        <span class="bridge__label mono">05 // ARCHITECTURAL APPLICATIONS</span>
+      </div>
+
+      <div class="container">
+        <header class="cases__head">
+          <div>
+            <p class="eyebrow mono"><span class="idx">05</span> CASES // INTERIORS</p>
+            <h2 class="h2" id="casesTitle">Свет в интерьерах</h2>
+          </div>
+          <div class="cases__head-aside">
+            <p class="lead">KOVA-01 работает там, где свет — часть архитектуры: от камерных ресторанов до музейных пространств.</p>
+            <p class="cases__count mono">03 РЕАЛИЗОВАННЫХ ОБЪЕКТА · 2024—2026</p>
+          </div>
+        </header>
+
+        <div class="cases__editorial">
+          <!-- 01 — Wide Hero Spread (7 cols) -->
+          <article class="case case--wide glow" data-case="koji" data-case-mode="brass">
+            <figure class="case__media">
+              <img src="assets/img/case-koji.jpg" alt="Интерьер ресторана KŌJI с тремя подвесными светильниками KOVA-01 в латуни" width="1408" height="768" decoding="async" />
+            </figure>
+            <div class="case__info">
+              <div class="case__top mono">
+                <span class="case__num">01</span>
+                <span>МОСКВА · 2025</span>
+                <span class="case__spec">2700K · ЛАТУНЬ · 42 × KOVA-01</span>
+              </div>
+              <h3 class="h3">Ресторан KŌJI</h3>
+              <p class="case__desc">Тёплые острова света над каждым столом. Лепестки раскрыты на 40° — свет собирает пространство вокруг блюда и не слепит гостей.</p>
+              <button class="case__more mono" type="button" data-open-case="koji">
+                <span>СПЕЦИФИКАЦИЯ ПРОЕКТА</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 — Tall Architectural Portrait (5 cols) -->
+          <article class="case case--tall glow" data-case="monolith" data-case-mode="titan">
+            <figure class="case__media">
+              <img src="assets/img/case-monolith.jpg" alt="Двусветная гостиная пентхауса ЖК «Монолит» со светильниками KOVA-01 в титане" width="896" height="1152" decoding="async" />
+            </figure>
+            <div class="case__info">
+              <div class="case__top mono">
+                <span class="case__num">02</span>
+                <span>380 M² · DALI-2</span>
+                <span class="case__spec">4000K · ТИТАН · 18 МОДУЛЕЙ</span>
+              </div>
+              <h3 class="h3">Пентхаус ЖК «Монолит»</h3>
+              <p class="case__desc">Сценарии в течение дня: бодрящий 6000K утром, нейтральный день и тёплый вечер — одной сценой в приложении.</p>
+              <button class="case__more mono" type="button" data-open-case="monolith">
+                <span>СПЕЦИФИКАЦИЯ ПРОЕКТА</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 — Full-width Monumental Feature Spread (12 cols) -->
+          <article class="case case--feature glow" data-case="frame" data-case-mode="carbon">
+            <figure class="case__media">
+              <img src="assets/img/case-frame.jpg" alt="Зал современной галереи FRAME со светильниками KOVA-01 в отделке карбон" width="1408" height="768" decoding="async" />
+            </figure>
+            <div class="case__info">
+              <div class="case__top mono">
+                <span class="case__num">03</span>
+                <span>1200 M² · МУЗЕЙНЫЙ СВЕТ</span>
+              </div>
+              <h3 class="h3">Галерея FRAME</h3>
+              <p class="case__desc">Узкий пучок 15° — для акцента на работах, раскрытый 110° — для общего света. Одна модель вместо трёх типов светильников.</p>
+              <dl class="case__specs mono">
+                <div><dt>СПЕКТР</dt><dd>4000K · CRI 97</dd></div>
+                <div><dt>ОПТИКА</dt><dd>15° / 110°</dd></div>
+                <div><dt>СИСТЕМА</dt><dd>64 × KOVA-01 · КАРБОН</dd></div>
+              </dl>
+              <button class="case__more mono" type="button" data-open-case="frame">
+                <span>СПЕЦИФИКАЦИЯ ПРОЕКТА</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REQUEST FORM ============ -->
+    <section class="section request" id="request" aria-labelledby="reqTitle">
+      <div class="container request__grid">
+        <div class="request__intro">
+          <p class="eyebrow mono"><span class="idx">06</span> LIGHTING DESIGN // REQUEST</p>
+          <h2 class="h2" id="reqTitle">Рассчитаем свет под ваш план</h2>
+          <p class="lead">Пришлите параметры объекта — инженер подготовит светотехнический расчёт в DIALux и подберёт конфигурацию KOVA-01.</p>
+          <ul class="perks">
+            <li class="glow"><b class="mono">24 ч</b><span>расчёт и подбор конфигурации</span></li>
+            <li class="glow"><b class="mono">0 ₽</b><span>DIALux-визуализация для проекта</span></li>
+            <li class="glow"><b class="mono">5 лет</b><span>гарантия на LED-модуль и драйвер</span></li>
+          </ul>
+          <div class="tech-docs">
+            <p class="tech-docs__label mono">ДЛЯ АРХИТЕКТОРОВ // ТЕХФАЙЛЫ KOVA-01</p>
+            <div class="tech-docs__row mono">
+              <button type="button" class="doc-pill" id="dlIes">IES / LDT ↓</button>
+              <button type="button" class="doc-pill" data-open-spec>BIM · STEP</button>
+              <button type="button" class="doc-pill" data-open-spec>ПАСПОРТ KOVA-01</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card glow">
+          <form class="form" id="leadForm" novalidate>
+            <div class="field" data-field="name">
+              <label for="fName">Имя</label>
+              <input id="fName" name="name" type="text" autocomplete="name" placeholder="Анна Смирнова" required aria-describedby="eName" />
+              <p class="field__err" id="eName" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field" data-field="phone">
+                <label for="fPhone">Телефон</label>
+                <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required aria-describedby="ePhone" />
+                <p class="field__err" id="ePhone" aria-live="polite"></p>
+              </div>
+              <div class="field" data-field="email">
+                <label for="fEmail">E-mail</label>
+                <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="studio@mail.ru" required aria-describedby="eEmail" />
+                <p class="field__err" id="eEmail" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <fieldset class="field" data-field="type">
+              <legend>Тип объекта</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="type" value="Ресторан / HoReCa" /><span>HoReCa</span></label>
+                <label class="chip"><input type="radio" name="type" value="Частный интерьер" /><span>Резиденция</span></label>
+                <label class="chip"><input type="radio" name="type" value="Офис" /><span>Офис</span></label>
+                <label class="chip"><input type="radio" name="type" value="Галерея / ритейл" /><span>Галерея / ритейл</span></label>
+              </div>
+              <p class="field__err" id="eType" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field" data-field="area">
+              <label for="fArea">Площадь <span class="mono muted">м²</span></label>
+              <div class="range-wrap">
+                <input id="fArea" name="area" type="number" inputmode="numeric" min="10" max="10000" placeholder="120" required aria-describedby="eArea" />
+                <span class="range-wrap__unit mono">M²</span>
+              </div>
+              <p class="field__err" id="eArea" aria-live="polite"></p>
+            </div>
+
+            <div class="field" data-field="comment">
+              <label for="fComment">Комментарий <span class="muted">— необязательно</span></label>
+              <textarea id="fComment" name="comment" rows="3" maxlength="600" placeholder="Высота потолков, сценарии, ссылка на планировку…"></textarea>
+            </div>
+
+            <div class="estimate mono" id="formEstimate" hidden aria-live="polite">
+              <div class="estimate__head"><span>ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</span><b id="estCount">—</b></div>
+              <div class="estimate__sub"><span id="estPower">—</span><span id="estRec">—</span></div>
+            </div>
+
+            <div class="field field--check" data-field="consent">
+              <label class="check">
+                <input type="checkbox" name="consent" id="fConsent" required aria-describedby="eConsent" />
+                <span class="check__box" aria-hidden="true"></span>
+                <span>Согласен на обработку персональных данных</span>
+              </label>
+              <p class="field__err" id="eConsent" aria-live="polite"></p>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit" id="submitBtn">
+              <span class="btn__label">Отправить план на расчёт</span>
+              <span class="btn__spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form__note mono">ОТВЕТ ИНЖЕНЕРА — В ТЕЧЕНИЕ 24 ЧАСОВ</p>
+          </form>
+
+          <div class="success" id="formSuccess" hidden tabindex="-1">
+            <svg class="success__icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" /><path d="M20 33l8 8 16-17" /></svg>
+            <p class="eyebrow mono">ЗАЯВКА <span id="ticketId">KV-0000</span> ПРИНЯТА</p>
+            <h3 class="h3">Спасибо, <span id="successName"></span>!</h3>
+            <p class="lead">Инженер KOVA LIGHT свяжется с вами в течение 24 часов и уточнит детали плана.</p>
+            <button class="btn btn--ghost" type="button" id="resetForm">Отправить ещё одну заявку</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <a class="logo" href="#top" aria-label="KOVA LIGHT — наверх">
+        <span class="logo__mark" aria-hidden="true"><i></i></span>
+        <span class="logo__word">KOVA<span>LIGHT</span></span>
+      </a>
+      <p class="mono muted">ARCHITECTURAL LIGHTING · EST. 2021</p>
+      <div class="footer__links mono">
+        <button type="button" class="footer__spec" data-open-spec>Техпаспорт KOVA-01</button>
+        <a href="mailto:studio@kovalight.ru">studio@kovalight.ru</a>
+        <a href="tel:+74950000000">+7 495 000-00-00</a>
+      </div>
+      <p class="mono muted">© 2026 KOVA LIGHT</p>
+    </div>
+  </footer>
+
+  <!-- ============ CASE LIGHTBOX MODAL ============ -->
+  <dialog class="modal" id="caseModal" aria-labelledby="cmTitle">
+    <div class="modal__box modal__box--case">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+      </button>
+      <figure class="modal__media"><img id="cmImg" src="" alt="" /></figure>
+      <div class="modal__body">
+        <p class="eyebrow mono" id="cmMeta"></p>
+        <h3 class="h2 modal__title" id="cmTitle"></h3>
+        <p class="lead" id="cmDesc"></p>
+        <dl class="modal__specs mono" id="cmSpecs"></dl>
+        <div class="modal__actions">
+          <button class="btn btn--primary" type="button" id="cmApply">Рассчитать похожий проект <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
+          <button class="btn btn--ghost" type="button" data-close>Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ TECHNICAL DATASHEET MODAL ============ -->
+  <dialog class="modal" id="specModal" aria-labelledby="smTitle">
+    <div class="modal__box modal__box--spec">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+      </button>
+      <p class="eyebrow mono">TECHNICAL DATASHEET // REV 2.4</p>
+      <h3 class="h2 modal__title" id="smTitle">KOVA-01 · Спецификация</h3>
+      <dl class="modal__specs modal__specs--2col mono">
+        <div><dt>ГАБАРИТЫ</dt><dd>Ø104 × H385 мм · подвес до 3.0 м</dd></div>
+        <div><dt>МАТЕРИАЛ</dt><dd>Анодированный AL 6063 · латунь / титан / карбон</dd></div>
+        <div><dt>ИСТОЧНИК</dt><dd>Bridgelux COB · CRI 97 · SDCM &lt; 2</dd></div>
+        <div><dt>СВЕТОВОЙ ПОТОК</dt><dd>3000–3400 lm · 36 Вт · L90 &gt; 60 000 ч</dd></div>
+        <div><dt>ОПТИКА</dt><dd>PMMA · регулируемый пучок 15°–110° · UGR &lt; 16</dd></div>
+        <div><dt>УПРАВЛЕНИЕ</dt><dd>DALI-2 DT8 (Tunable White 2700–6000K) · 0.1–100%</dd></div>
+        <div><dt>ЗАЩИТА</dt><dd>IP20 · Класс I · 220–240V AC 50/60 Гц</dd></div>
+        <div><dt>ГАРАНТИЯ</dt><dd>5 лет на модуль, драйвер и механику лепестков</dd></div>
+      </dl>
+      <div class="modal__actions">
+        <button class="btn btn--primary" type="button" id="dlIesModal">Скачать IES-файл (KOVA-01.ies)</button>
+        <button class="btn btn--ghost" type="button" id="copySpecs">Скопировать характеристики</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script>
+  window.addEventListener("DOMContentLoaded", () => {
+/* =========================================================
+   KOVA LIGHT — KOVA-01 · scene, configurator, form
+   ========================================================= */
+(() => {
+  'use strict';
+
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const mqMobile = matchMedia('(max-width: 900px)');
+  const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+  /* ---------------------------------------------------------
+     Scene state
+     --------------------------------------------------------- */
+  const S = { open: 0, explode: 0, dim: 1, mx: 0, my: 0, tmx: 0, tmy: 0 };
+  let dirty = true;
+  const mark = () => { dirty = true; };
+
+  const svg = $('#lamp');
+  const E = {
+    rig: $('#rig'),
+    cableC: $('#cableC'), cableL: $('#cableL'), cableR: $('#cableR'),
+    shellBack: $('#shellBack'), shellFront: $('#shellFront'),
+    petalRear: $('#petalRear'), interior: $('#interior'), interiorGlow: $('#interiorGlow'),
+    core: $('#core'), petalL: $('#petalL'), petalR: $('#petalR'),
+    lips: $$('#lamp .lip'),
+    diffuser: $('#diffuser'), struts: $('#struts'),
+    strutL: $('#strutL'), strutR: $('#strutR'),
+    slitGlow: $('#slitGlow'), slit: $('#slit'),
+    nMount: $('#nMount'), nRad: $('#nRad'), nLed: $('#nLed'), nLens: $('#nLens'),
+    mountPins: $('#mountPins'), ledGlow: $('#ledGlow'), lensGlow: $('#lensGlow'),
+    beam: $('#beam'),
+    cones: [0, 1, 2, 3, 4, 5, 6].map(i => $('#cone' + i)),
+    faceL: $('#faceL'), faceR: $('#faceR'), faceGL: $('#faceGL'), faceGR: $('#faceGR'),
+    hazeCore: $('#hazeCore'), hazeWide: $('#hazeWide'), lensBloom: $('#lensBloom'),
+    hud: $('.hud'),
+    pool: $('#pool'), poolCore: $('#poolCore'), backLight: $('#backLight'), wallShadow: $('#wallShadow'),
+    callouts: [1, 2, 3, 4].map(i => $('#co' + i)),
+    hudBeam: $('#hudBeam'), beamVal: $('#beamVal'), beamBar: $('#beamBar'),
+    iesCurve: $('#iesCurve'), luxVal: $('#luxVal'), diamVal: $('#diamVal')
+  };
+  E.calloutPaths = E.callouts.map(g => g.querySelector('path'));
+
+  /* LED matrix dots (Bridgelux COB-like array) */
+  (() => {
+    const g = $('#ledDots');
+    const NS = 'http://www.w3.org/2000/svg';
+    const rings = [[0, 1], [0.34, 6], [0.62, 12], [0.88, 18]];
+    rings.forEach(([r, n], ri) => {
+      for (let i = 0; i < n; i++) {
+        const t = (i / n) * Math.PI * 2 + ri * 0.3;
+        const c = document.createElementNS(NS, 'ellipse');
+        c.setAttribute('cx', (350 + Math.cos(t) * r * 33).toFixed(2));
+        c.setAttribute('cy', (628.5 + Math.sin(t) * r * 7.2).toFixed(2));
+        c.setAttribute('rx', '1.9'); c.setAttribute('ry', '.9');
+        c.setAttribute('class', 'led-dot');
+        g.appendChild(c);
+      }
+    });
+  })();
+
+  /* geometry constants (SVG user units) — exact upper mounting hinge axes */
+  const CX = 350;
+  const PIVOT_L = [327.5, 389], PIVOT_R = [372.5, 389];
+  const OPEN_DEG = 26;
+  const LENS_Y = 664;
+  const D = { mount: -130, rad: -85, led: -82, lens: 45, shell: 45 };
+
+  const rot = (px, py, cx, cy, deg) => {
+    const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    return [cx + (px - cx) * c - (py - cy) * s, cy + (px - cx) * s + (py - cy) * c];
+  };
+  const setLine = (g, x1, y1, x2, y2) => {
+    g.querySelectorAll('line').forEach(l => {
+      l.setAttribute('x1', x1); l.setAttribute('y1', y1);
+      l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+    });
+    const [a, b] = g.querySelectorAll('circle');
+    a.setAttribute('cx', x1); a.setAttribute('cy', y1);
+    b.setAttribute('cx', x2); b.setAttribute('cy', y2);
+  };
+  const f = n => n.toFixed(2);
+
+  function render() {
+    const o = S.open, e = S.explode;
+    const mx = S.mx, my = S.my;
+    const mobile = mqMobile.matches;
+    const gy = 0;
+    const sway = reduced ? 0 : mx * (mobile ? 0.65 : 0.9) * (1 - e);
+
+    E.rig.setAttribute('transform', `translate(0 ${f(gy)}) rotate(${f(sway)} ${CX} 0)`);
+
+    /* --- shell --- */
+    const sy = D.shell * e;
+    E.shellBack.setAttribute('transform', `translate(0 ${f(sy)})`);
+    E.shellFront.setAttribute('transform', `translate(0 ${f(sy)})`);
+    const ghost = 1 - 0.88 * e;
+    E.shellBack.style.opacity = ghost;
+    E.core.style.opacity = ghost;
+
+    /* Side petals rotate strictly around upper hinge transform-origin (327.5, 389) & (372.5, 389) */
+    const ang = OPEN_DEG * o - 4 * e;
+    const spread = 55 * e;
+    E.petalL.style.transform = `translateX(${f(-spread)}px) rotate(${f(ang)}deg)`;
+    E.petalR.style.transform = `translateX(${f(spread)}px) rotate(${f(-ang)}deg)`;
+    const petalOp = 1 - 0.7 * e;
+    E.petalL.style.opacity = petalOp;
+    E.petalR.style.opacity = petalOp;
+    E.lips.forEach(l => l.setAttribute('opacity', f(o * 0.9)));
+
+    /* inner reflector faces become visible as petals tilt outward */
+    const wt = 5 * o, wb = 17 * o;
+    const dL = `M333,390 L${f(333 + wt)},397 L${f(333 + wb)},659 Q${f(333 + wb * 0.6)},669 333,668.4 Z`;
+    const dR = `M367,390 L${f(367 - wt)},397 L${f(367 - wb)},659 Q${f(367 - wb * 0.6)},669 367,668.4 Z`;
+    E.faceL.setAttribute('d', dL); E.faceGL.setAttribute('d', dL);
+    E.faceR.setAttribute('d', dR); E.faceGR.setAttribute('d', dR);
+    E.faceGL.setAttribute('opacity', f(0.28 * o));
+    E.faceGR.setAttribute('opacity', f(0.28 * o));
+    E.hud.style.opacity = f(1 - e);
+
+    /* rear petal swings back: foreshortened, inner face visible */
+    const w = 22 * o, up = 74 * o, by = 660 - up;
+    E.petalRear.setAttribute('d',
+      `M304,386 L396,386 L${f(398 + w)},${f(by)} Q${CX},${f(by + 18 - 8 * o)} ${f(302 - w)},${f(by)} Z`);
+
+    /* struts follow petals rigidly around upper hinge axes */
+    const [lx, ly] = rot(320, 560, PIVOT_L[0], PIVOT_L[1], ang);
+    const [rx, ry] = rot(380, 560, PIVOT_R[0], PIVOT_R[1], -ang);
+    setLine(E.strutL, 320, 632, f(lx - spread), f(ly));
+    setLine(E.strutR, 380, 632, f(rx + spread), f(ry));
+    E.struts.style.opacity = clamp(o * 1.6) * (1 - 0.7 * e);
+
+    /* inner diffuser + atmospheric haze around diffuser (scaled by DALI-2 dimmer) */
+    const d = S.dim;
+    const diffVis = clamp(o * 1.3) * (1 - 0.85 * e);
+    E.diffuser.style.opacity = diffVis * (0.28 + 0.72 * d);
+    E.interiorGlow.setAttribute('opacity', f(o * 0.24 * d));
+    E.hazeCore.setAttribute('opacity', f((0.18 + 0.56 * o) * (1 - 0.85 * e) * d));
+    E.hazeCore.setAttribute('rx', f(68 + 38 * o));
+    E.hazeCore.setAttribute('cx', f(CX + mx * 6));
+    E.hazeWide.setAttribute('opacity', f(0.36 * o * (1 - 0.88 * e) * d));
+    E.hazeWide.setAttribute('cx', f(CX + mx * 12));
+
+    /* slit */
+    const slitOp = (1 - 0.55 * o) * (1 - e);
+    E.slit.style.opacity = (0.35 + 0.65 * slitOp) * (0.35 + 0.65 * d);
+    E.slitGlow.style.opacity = slitOp * d;
+
+    /* --- nodes --- */
+    E.nMount.setAttribute('transform', `translate(0 ${f(D.mount * e)})`);
+    E.nRad.setAttribute('transform', `translate(0 ${f(D.rad * e)})`);
+    E.nLed.setAttribute('transform', `translate(0 ${f(D.led * e)})`);
+    E.nLens.setAttribute('transform', `translate(0 ${f(D.lens * e)})`);
+    E.mountPins.setAttribute('opacity', f(clamp(e * 2 - 0.4)));
+    E.ledGlow.setAttribute('opacity', f(e * 0.55 * d));
+    E.lensGlow.style.opacity = (0.75 + 0.25 * o) * (0.35 + 0.65 * d);
+
+    /* cables shorten as mount rises */
+    const capTop = 293 + D.mount * e;
+    E.cableL.setAttribute('y2', f(capTop));
+    E.cableR.setAttribute('y2', f(capTop));
+    E.cableC.setAttribute('y2', f(capTop - 9));
+
+    /* callouts */
+    const cdy = [D.mount, D.rad, D.led, D.lens];
+    E.callouts.forEach((g, i) => {
+      const t = clamp((e - 0.42 - i * 0.1) / 0.3);
+      g.setAttribute('transform', `translate(0 ${f(cdy[i] * e)})`);
+      g.style.opacity = t;
+      E.calloutPaths[i].style.strokeDashoffset = f(1 - t);
+    });
+
+    /* --- light beam --- */
+    const beamDeg = 15 + 95 * o;
+    const lensLocalY = LENS_Y + D.lens * e + gy;
+    const sr = sway * Math.PI / 180;
+    const ox = CX - lensLocalY * Math.sin(sr);
+    const oy = lensLocalY * Math.cos(sr);
+    const L = 1000;
+    const shift = (reduced ? 0 : mx * 120) * (1 - e);
+    const half = (beamDeg / 2) * Math.PI / 180;
+    const tan = Math.tan(half);
+    const beamOp = (0.68 + 0.32 * o) * (1 - 0.82 * e) * d;
+    const layers = [1.55, 1.32, 1.12, 0.92, 0.72, 0.52, 0.30];
+    E.cones.forEach((p, i) => {
+      const k = layers[i];
+      const r0 = 32 * Math.min(1.15, k);
+      const sp = r0 + L * tan * k;
+      const bx = ox + shift;
+      p.setAttribute('d', `M${f(ox - r0)},${f(oy)} L${f(ox + r0)},${f(oy)} L${f(bx + sp)},${f(oy + L)} L${f(bx - sp)},${f(oy + L)} Z`);
+    });
+    E.beam.style.opacity = beamOp;
+
+    /* lens aperture bloom */
+    E.lensBloom.setAttribute('cx', f(ox));
+    E.lensBloom.setAttribute('cy', f(oy + 5));
+    E.lensBloom.setAttribute('rx', f(46 + 44 * o));
+    E.lensBloom.setAttribute('ry', f(18 + 14 * o));
+
+    const floorY = 812;
+    const dist = Math.max(40, floorY - oy);
+    const poolR = 30 + dist * tan;
+    const poolX = ox + shift * (dist / L);
+    E.pool.setAttribute('cx', f(poolX));
+    E.pool.setAttribute('cy', floorY);
+    E.pool.setAttribute('rx', f(poolR * 1.35));
+    E.pool.setAttribute('ry', f(Math.max(12, poolR * 0.18)));
+    E.poolCore.setAttribute('cx', f(poolX));
+    E.poolCore.setAttribute('cy', floorY);
+    E.poolCore.setAttribute('rx', f(poolR * 0.68));
+    E.poolCore.setAttribute('ry', f(Math.max(8, poolR * 0.10)));
+
+    /* back wall spill + shadow follow the cursor */
+    E.backLight.setAttribute('cx', f(CX + mx * 70));
+    E.backLight.setAttribute('cy', f(470 + my * 40));
+    E.backLight.style.opacity = f(0.3 + 0.7 * d);
+    E.wallShadow.setAttribute('transform', `translate(${f(-mx * 34 + 6)} ${f(14 - my * 10 + gy)})`);
+    E.wallShadow.style.opacity = 0.75 * (1 - e);
+
+    /* Photometry IES polar curve & live readouts (H = 2.0 m) */
+    const b = String(Math.round(beamDeg)).padStart(3, '0') + '°';
+    if (E.hudBeam.textContent !== b) {
+      E.hudBeam.textContent = b;
+      E.beamVal.textContent = b;
+    }
+    E.beamBar.style.transform = `scaleX(${f(o)})`;
+
+    if (E.iesCurve) {
+      const n = lerp(24, 1.5, Math.pow(o, 0.72)); // cosine exponent: tight 15° needle -> broad 110° bell
+      const maxR = lerp(102, 74, o) * (0.45 + 0.55 * d);
+      let pts = 'M140,12';
+      for (let deg = -82; deg <= 82; deg += 4) {
+        const rad = deg * Math.PI / 180;
+        const r = maxR * Math.pow(Math.max(0, Math.cos(rad)), n);
+        pts += ` L${f(140 + Math.sin(rad) * r)},${f(12 + Math.cos(rad) * r)}`;
+      }
+      E.iesCurve.setAttribute('d', pts + ' Z');
+      const lux = Math.round(lerp(4200, 680, Math.pow(o, 0.7)) * d);
+      const diam = (4 * Math.tan(half)).toFixed(1);
+      E.luxVal.textContent = lux + ' lx';
+      E.diamVal.textContent = 'Ø ' + diam + ' M';
+    }
+  }
+
+  /* ---------------------------------------------------------
+     Pointer (light cone + shadow) — with idle drift on touch
+     --------------------------------------------------------- */
+  let lastPointer = 0;
+  window.addEventListener('pointermove', (ev) => {
+    if (ev.pointerType === 'touch') return;
+    S.tmx = (ev.clientX / window.innerWidth) * 2 - 1;
+    S.tmy = (ev.clientY / window.innerHeight) * 2 - 1;
+    lastPointer = performance.now();
+  }, { passive: true });
+
+  function loop(t) {
+    if (!reduced && (coarse || lastPointer === 0)) {
+      S.tmx = Math.sin(t * 0.00045) * 0.55;
+      S.tmy = Math.cos(t * 0.00031) * 0.3;
+    }
+    const k = 0.06;
+    const nx = lerp(S.mx, S.tmx, k), ny = lerp(S.my, S.tmy, k);
+    if (Math.abs(nx - S.mx) > 0.0004 || Math.abs(ny - S.my) > 0.0004) {
+      S.mx = nx; S.my = ny; dirty = true;
+    }
+    if (dirty) { render(); dirty = false; }
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------------------------------------------------------
+     Responsive viewBox
+     --------------------------------------------------------- */
+  function layout() {
+    if (mqMobile.matches) {
+      /* Cables run cleanly to top edge; closed, open petals + haze, and all 4 exploded nodes + callouts fit inside top sticky stage */
+      svg.setAttribute('viewBox', '60 40 580 740');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    } else {
+      svg.setAttribute('viewBox', '100 60 500 760');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    }
+    mark();
+  }
+  layout();
+  mqMobile.addEventListener('change', layout);
+  let rT;
+  window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 120); });
+
+  /* ---------------------------------------------------------
+     Configurator + DALI-2 Brightness Dimmer
+     --------------------------------------------------------- */
+  const MODES = {
+    noir:   { name: 'STANDBY', cct: '3000K', flux: 3100, finish: 'МАТОВЫЙ ЧЁРНЫЙ' },
+    carbon: { name: 'УТРО',    cct: '6000K', flux: 3400, finish: 'КАРБОН' },
+    titan:  { name: 'ДЕНЬ',    cct: '4000K', flux: 3300, finish: 'ТИТАН' },
+    brass:  { name: 'ВЕЧЕР',   cct: '2700K', flux: 3000, finish: 'ЛАТУНЬ' }
+  };
+  const modeBtns = $$('.mode');
+  const dimSlider = $('#dimSlider');
+  const dimVal = $('#dimVal');
+  let curMode = 'noir';
+  let userPicked = false;
+
+  const setText = (el, v, anim = true) => {
+    if (!el || el.textContent === v) return;
+    el.textContent = v;
+    if (anim) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  };
+  function syncFlux(anim = false) {
+    const d = MODES[curMode]; if (!d) return;
+    const lm = Math.round(d.flux * S.dim) + ' lm';
+    setText($('#hudFlux'), lm, anim);
+    setText($('#roFlux'), lm, anim);
+  }
+  function setMode(m) {
+    const d = MODES[m]; if (!d) return;
+    curMode = m;
+    root.dataset.mode = m;
+    modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    setText($('#hudMode'), d.name); setText($('#hudCct'), d.cct);
+    setText($('#roCct'), d.cct); setText($('#roFinish'), d.finish);
+    syncFlux(true);
+  }
+  modeBtns.forEach(b => b.addEventListener('click', () => { userPicked = true; setMode(b.dataset.mode); }));
+
+  if (dimSlider) {
+    const onDim = () => {
+      const pct = Number(dimSlider.value);
+      S.dim = pct / 100;
+      dimSlider.style.setProperty('--pct', ((pct - 10) / 90 * 100).toFixed(1) + '%');
+      dimVal.textContent = pct + '%';
+      syncFlux(false);
+      mark();
+    };
+    dimSlider.addEventListener('input', onDim);
+    onDim();
+  }
+
+  /* ---------------------------------------------------------
+     Interactive Exploded View node focus (Screen 04)
+     --------------------------------------------------------- */
+  const nodeBtns = $$('.node-btn');
+  let pinnedNode = null;
+  function setNodeFocus(id) {
+    if (id) {
+      svg.classList.add('has-focus');
+      svg.dataset.focus = id;
+    } else {
+      svg.classList.remove('has-focus');
+      delete svg.dataset.focus;
+    }
+    nodeBtns.forEach(b => b.classList.toggle('is-active', b.dataset.node === id));
+  }
+  nodeBtns.forEach(b => {
+    const id = b.dataset.node;
+    b.addEventListener('pointerenter', () => { if (!pinnedNode) setNodeFocus(id); });
+    b.addEventListener('pointerleave', () => { if (!pinnedNode) setNodeFocus(null); });
+    b.addEventListener('click', () => {
+      pinnedNode = (pinnedNode === id) ? null : id;
+      setNodeFocus(pinnedNode);
+    });
+  });
+
+  /* ---------------------------------------------------------
+     Header + top 1px scroll progress hairline
+     --------------------------------------------------------- */
+  const header = $('#header');
+  const progressBar = $('#scrollProgress i');
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 24);
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (progressBar) progressBar.style.transform = `scaleX(${clamp(y / max).toFixed(4)})`;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------------------------------------------------------
+     Glow cards — border light follows the cursor
+     --------------------------------------------------------- */
+  const glows = $$('.glow');
+  let gRaf = 0, gx = -9999, gyP = -9999;
+  window.addEventListener('pointermove', (ev) => {
+    gx = ev.clientX; gyP = ev.clientY;
+    if (gRaf) return;
+    gRaf = requestAnimationFrame(() => {
+      gRaf = 0;
+      for (const el of glows) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+        const x = gx - r.left, y = gyP - r.top;
+        el.style.setProperty('--mx', x + 'px');
+        el.style.setProperty('--my', y + 'px');
+        const near = x > -120 && y > -120 && x < r.width + 120 && y < r.height + 120;
+        el.classList.toggle('is-near', near);
+      }
+    });
+  }, { passive: true });
+
+  /* ---------------------------------------------------------
+     Scroll choreography (GSAP + ScrollTrigger)
+     --------------------------------------------------------- */
+  const railLinks = $$('.rail a');
+  const setRail = (i) => railLinks.forEach((a, k) => a.classList.toggle('is-active', k === i));
+
+  if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+    root.classList.add('js-anim');
+    const scrub = reduced ? true : 0.7;
+
+    // Responsive ScrollTrigger choreography (desktop full-height vs mobile top-sticky stage)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 901px)', () => {
+      // 02 — petals open, beam 15° → 110°
+      gsap.to(S, {
+        open: 1, ease: 'none', onUpdate: mark,
+        scrollTrigger: { trigger: '#p2', start: 'top 95%', end: 'top 20%', scrub }
+      });
+      // 04 — exploded view
+      gsap.to(S, {
+        explode: 1, ease: 'none', onUpdate: mark,
+        scrollTrigger: { trigger: '#p4', start: 'top 85%', end: 'top -10%', scrub }
+      });
+      // 03 — auto-demo first mode if user hasn't chosen
+      ScrollTrigger.create({
+        trigger: '#p3', start: 'top 55%',
+        onEnter: () => { if (!userPicked) setMode('carbon'); },
+        onLeaveBack: () => { if (!userPicked) setMode('noir'); }
+      });
+    });
+
+    mm.add('(max-width: 900px)', () => {
+      // Panels enter below the 42-44svh sticky top stage
+      gsap.to(S, {
+        open: 1, ease: 'none', onUpdate: mark,
+        scrollTrigger: { trigger: '#p2', start: 'top 92%', end: 'top 46%', scrub }
+      });
+      gsap.to(S, {
+        explode: 1, ease: 'none', onUpdate: mark,
+        scrollTrigger: { trigger: '#p4', start: 'top 92%', end: 'top 46%', scrub }
+      });
+      ScrollTrigger.create({
+        trigger: '#p3', start: 'top 68%',
+        onEnter: () => { if (!userPicked) setMode('carbon'); },
+        onLeaveBack: () => { if (!userPicked) setMode('noir'); }
+      });
+    });
+
+    // rail indicator
+    $$('.panel').forEach((p, i) => {
+      ScrollTrigger.create({
+        trigger: p, start: 'top 50%', end: 'bottom 50%',
+        onToggle: (st) => { if (st.isActive) setRail(i); }
+      });
+    });
+
+    // Hero intro
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro
+      .from('.header', { y: -20, opacity: 0, duration: .8 })
+      .from('.lamp-wrap', { y: -70, opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
+      .fromTo('.panel--hero .reveal-h', { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1, stagger: .08 }, .2)
+      .from('.rail', { opacity: 0, duration: 1 }, .9);
+
+    // Panel reveals
+    $$('.panel .reveal').forEach(el => {
+      gsap.fromTo(el, { opacity: 0, y: 32 }, {
+        opacity: 1, y: 0, duration: .85, ease: 'power3.out',
+        scrollTrigger: { trigger: el.closest('.panel'), start: 'top 88%', toggleActions: 'play none none reverse' }
+      });
+    });
+
+    // Seamless architectural exit: dissolve sticky KOVA-01 stage as Cases rises into view
+    gsap.to('.stage', {
+      opacity: 0, ease: 'none',
+      scrollTrigger: { trigger: '#cases', start: 'top 98%', end: 'top 36%', scrub: true }
+    });
+    gsap.to('.lamp-wrap', {
+      y: -36, scale: 0.96, ease: 'none',
+      scrollTrigger: { trigger: '#cases', start: 'top 98%', end: 'top 36%', scrub: true }
+    });
+    gsap.fromTo('.bridge__line', { scaleY: 0, transformOrigin: 'top' }, {
+      scaleY: 1, ease: 'none',
+      scrollTrigger: { trigger: '#cases', start: 'top 95%', end: 'top 52%', scrub: true }
+    });
+
+    // Sections
+    gsap.utils.toArray('.cases__head, .section__head, .request__intro, .form-card').forEach(el => {
+      gsap.from(el, { opacity: 0, y: 36, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 86%' } });
+    });
+    ScrollTrigger.batch('.case', {
+      start: 'top 88%',
+      onEnter: (els) => gsap.from(els, { opacity: 0, y: 48, duration: 1, stagger: .14, ease: 'power3.out' }),
+      once: true
+    });
+    if (!reduced) {
+      $$('.case__media img').forEach(img => {
+        gsap.fromTo(img, { yPercent: -4 }, {
+          yPercent: 4, ease: 'none',
+          scrollTrigger: { trigger: img.closest('.case'), start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      });
+    }
+
+    window.addEventListener('load', () => { layout(); ScrollTrigger.refresh(); });
+  } else {
+    /* Fallback: native scroll mapping if CDN unavailable */
+    const p2 = $('#p2'), p3 = $('#p3'), p4 = $('#p4'), casesEl = $('#cases'), stageEl = $('.stage');
+    const map = () => {
+      const h = innerHeight, mob = mqMobile.matches;
+      S.open = mob
+        ? clamp((h * 0.92 - p2.getBoundingClientRect().top) / (h * 0.46))
+        : clamp((h * 0.95 - p2.getBoundingClientRect().top) / (h * 0.75));
+      S.explode = mob
+        ? clamp((h * 0.92 - p4.getBoundingClientRect().top) / (h * 0.46))
+        : clamp((h * 0.85 - p4.getBoundingClientRect().top) / (h * 0.95));
+      const exit = clamp((h * 0.98 - casesEl.getBoundingClientRect().top) / (h * 0.62));
+      stageEl.style.opacity = f(1 - exit);
+      if (!userPicked) setMode(p3.getBoundingClientRect().top < h * (mob ? 0.68 : 0.55) ? 'carbon' : 'noir');
+      mark();
+    };
+    window.addEventListener('scroll', map, { passive: true });
+    map();
+  }
+
+  requestAnimationFrame(loop);
+
+  /* ---------------------------------------------------------
+     Lead form — live validation + success state
+     --------------------------------------------------------- */
+  const form = $('#leadForm');
+  const success = $('#formSuccess');
+  const submitBtn = $('#submitBtn');
+
+  const rules = {
+    name: (v) => {
+      v = v.trim();
+      if (!v) return 'Представьтесь, пожалуйста';
+      if (v.length < 2) return 'Минимум 2 символа';
+      if (!/^[\p{L}\s'’-]+$/u.test(v)) return 'Только буквы, пробел и дефис';
+      return '';
+    },
+    phone: (v) => {
+      const d = v.replace(/\D/g, '');
+      if (!d) return 'Укажите телефон для связи';
+      if (d.length < 10 || d.length > 15) return 'Проверьте номер: 10–15 цифр';
+      return '';
+    },
+    email: (v) => {
+      v = v.trim();
+      if (!v) return 'Укажите e-mail для расчёта';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Похоже, в адресе ошибка';
+      return '';
+    },
+    type: () => form.querySelector('input[name="type"]:checked') ? '' : 'Выберите тип объекта',
+    area: (v) => {
+      if (!v.trim()) return 'Укажите площадь';
+      const n = Number(v);
+      if (!Number.isFinite(n) || n < 10) return 'Минимум 10 м²';
+      if (n > 10000) return 'Для объектов > 10 000 м² свяжемся лично';
+      return '';
+    },
+    consent: () => $('#fConsent').checked ? '' : 'Нужно согласие на обработку данных'
+  };
+
+  const fieldEl = (name) => form.querySelector(`[data-field="${name}"]`);
+  const touched = new Set();
+
+  function validate(name, show = true) {
+    const wrap = fieldEl(name);
+    const input = wrap.querySelector('input, textarea');
+    const msg = rules[name](input ? input.value : '');
+    if (show) {
+      wrap.classList.toggle('is-invalid', !!msg);
+      wrap.classList.toggle('is-valid', !msg && name !== 'type' && name !== 'consent');
+      const err = wrap.querySelector('.field__err');
+      if (err) err.textContent = msg;
+      wrap.querySelectorAll('input').forEach(i => i.setAttribute('aria-invalid', String(!!msg)));
+    }
+    return !msg;
+  }
+
+  // phone: keep only allowed characters
+  $('#fPhone').addEventListener('input', (e) => {
+    const el = e.target;
+    const clean = el.value.replace(/[^\d+()\-\s]/g, '');
+    if (clean !== el.value) el.value = clean;
+  });
+
+  Object.keys(rules).forEach((name) => {
+    const wrap = fieldEl(name);
+    wrap.querySelectorAll('input').forEach((input) => {
+      const evt = (input.type === 'radio' || input.type === 'checkbox') ? 'change' : 'input';
+      input.addEventListener(evt, () => {
+        if (evt === 'change') touched.add(name);
+        if (touched.has(name)) validate(name);
+      });
+      input.addEventListener('blur', () => {
+        if (input.type === 'radio' || input.type === 'checkbox') return;
+        if (input.value.trim()) touched.add(name);
+        if (touched.has(name)) validate(name);
+      });
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let firstBad = null;
+    Object.keys(rules).forEach((name) => {
+      touched.add(name);
+      const ok = validate(name);
+      if (!ok && !firstBad) firstBad = fieldEl(name);
+    });
+    if (firstBad) {
+      firstBad.classList.remove('shake'); void firstBad.offsetWidth; firstBad.classList.add('shake');
+      const focusable = firstBad.querySelector('input, textarea');
+      focusable && focusable.focus({ preventScroll: true });
+      firstBad.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+
+    submitBtn.classList.add('is-loading');
+    submitBtn.setAttribute('aria-busy', 'true');
+    submitBtn.querySelector('.btn__label').textContent = 'Отправляем…';
+
+    // Simulated request (replace with fetch to your endpoint)
+    setTimeout(() => {
+      const data = Object.fromEntries(new FormData(form));
+      $('#successName').textContent = String(data.name || '').trim().split(/\s+/)[0];
+      $('#ticketId').textContent = 'KV-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+      form.hidden = true;
+      success.hidden = false;
+      success.focus();
+      submitBtn.classList.remove('is-loading');
+      submitBtn.removeAttribute('aria-busy');
+      submitBtn.querySelector('.btn__label').textContent = 'Отправить план на расчёт';
+      if (hasGSAP) gsap.from(success.children, { opacity: 0, y: 16, duration: .6, stagger: .08, ease: 'power3.out' });
+    }, 1400);
+  });
+
+  $('#resetForm').addEventListener('click', () => {
+    form.reset();
+    touched.clear();
+    $$('.field', form).forEach(f => { f.classList.remove('is-invalid', 'is-valid'); });
+    $$('.field__err', form).forEach(e => { e.textContent = ''; });
+    updateEstimate();
+    success.hidden = true;
+    form.hidden = false;
+    $('#fName').focus();
+  });
+
+  /* ---------------------------------------------------------
+     Live Engineering Estimator in Request Form
+     --------------------------------------------------------- */
+  const EST_RULES = {
+    'Ресторан / HoReCa':  { m2: 9,  rec: '2700K · ЛАТУНЬ' },
+    'Частный интерьер':   { m2: 15, rec: '3000–4000K · ТИТАН' },
+    'Офис':               { m2: 11, rec: '4000–6000K · КАРБОН' },
+    'Галерея / ритейл':   { m2: 13, rec: '4000K · CRI 97 · КАРБОН' }
+  };
+  const estBox = $('#formEstimate');
+  function updateEstimate() {
+    const type = form.querySelector('input[name="type"]:checked')?.value;
+    const area = Number($('#fArea').value);
+    if (!type || !Number.isFinite(area) || area < 10 || area > 10000) {
+      estBox.hidden = true;
+      return;
+    }
+    const cfg = EST_RULES[type] || { m2: 12, rec: '4000K · ТИТАН' };
+    const low = Math.max(2, Math.floor((area / cfg.m2) * 0.85));
+    const high = Math.max(low + 2, Math.ceil((area / cfg.m2) * 1.15));
+    const watts = Math.round(((low + high) / 2) * 36);
+    $('#estCount').textContent = `${low}–${high} × KOVA-01`;
+    $('#estPower').textContent = `МОЩНОСТЬ ~${watts} ВТ · DALI-2`;
+    $('#estRec').textContent = cfg.rec;
+    estBox.hidden = false;
+  }
+  form.querySelectorAll('input[name="type"]').forEach(r => r.addEventListener('change', updateEstimate));
+  $('#fArea').addEventListener('input', updateEstimate);
+
+  /* ---------------------------------------------------------
+     Interactive Cases: Ambient Spectrum Sync + Lightbox Modal
+     --------------------------------------------------------- */
+  const CASES = {
+    koji: {
+      img: 'assets/img/case-koji.jpg',
+      meta: '01 // МОСКВА · 2025 · HORECA',
+      title: 'Ресторан KŌJI',
+      desc: 'Камерная посадка с тёплыми световыми островами над базальтовыми столами. Лепестки KOVA-01 раскрыты на 40°, чтобы создать мягкую акцентную подачу блюд без паразитной засветки.',
+      specs: [
+        ['КОЛИЧЕСТВО', '42 × KOVA-01'],
+        ['ОТДЕЛКА', 'Шлифованная латунь'],
+        ['СПЕКТР / ПУЧОК', '2700K · CRI 97 · 40°'],
+        ['ВЫСОТА ПОДВЕСА', '2.1 м от пола (H потолка 3.8 м)'],
+        ['УПРАВЛЕНИЕ', 'DALI-2 · 4 вечерних сценария']
+      ],
+      type: 'Ресторан / HoReCa',
+      area: 220
+    },
+    monolith: {
+      img: 'assets/img/case-monolith.jpg',
+      meta: '02 // 380 M² · ЧАСТНАЯ РЕЗИДЕНЦИЯ',
+      title: 'Пентхаус ЖК «Монолит»',
+      desc: 'Двусветное пространство в архитектурном бетоне с биодинамическими сценариями освещения в течение дня: от бодрящих 6000K утром до камерного вечернего диммирования 2700K.',
+      specs: [
+        ['КОЛИЧЕСТВО', '18 × KOVA-01'],
+        ['ОТДЕЛКА', 'Сатинированный титан'],
+        ['СПЕКТР / ПУЧОК', '2700–6000K Tunable White · 65°'],
+        ['ВЫСОТА ПОДВЕСА', '2.4 м (двусветный потолок 5.4 м)'],
+        ['УПРАВЛЕНИЕ', 'DALI-2 DT8 · интеграция KNX']
+      ],
+      type: 'Частный интерьер',
+      area: 380
+    },
+    frame: {
+      img: 'assets/img/case-frame.jpg',
+      meta: '03 // 1200 M² · МУЗЕЙНЫЙ СВЕТ',
+      title: 'Галерея FRAME',
+      desc: 'Единая модульная система для сменных экспозиций: закрытый монолит с пучком 15° подсвечивает рельефные полотна и скульптуру, а раскрытие до 110° переводит зал в режим вернисажа.',
+      specs: [
+        ['КОЛИЧЕСТВО', '64 × KOVA-01'],
+        ['ОТДЕЛКА', 'Анодированный карбон'],
+        ['СПЕКТР / ПУЧОК', '4000K · CRI 97 · 15° / 110°'],
+        ['ВЫСОТА ПОДВЕСА', '3.0 м · скрытый трек'],
+        ['УПРАВЛЕНИЕ', 'DALI-2 · индивидуальная адресация']
+      ],
+      type: 'Галерея / ритейл',
+      area: 1200
+    }
+  };
+
+  const caseModal = $('#caseModal');
+  const specModal = $('#specModal');
+  let activeCaseKey = null;
+
+  function openCase(key) {
+    const c = CASES[key]; if (!c || !caseModal) return;
+    activeCaseKey = key;
+    $('#cmImg').src = c.img;
+    $('#cmImg').alt = c.title;
+    $('#cmMeta').textContent = c.meta;
+    $('#cmTitle').textContent = c.title;
+    $('#cmDesc').textContent = c.desc;
+    $('#cmSpecs').innerHTML = c.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    caseModal.showModal();
+  }
+
+  let savedModeBeforeHover = null;
+  $$('.case[data-case]').forEach(card => {
+    const key = card.dataset.case;
+    const cm = card.dataset.caseMode;
+    card.querySelector('.case__media')?.addEventListener('click', () => openCase(key));
+    card.querySelector('.case__media').style.cursor = 'pointer';
+    card.addEventListener('pointerenter', () => {
+      if (!userPicked && cm) { savedModeBeforeHover = curMode; root.dataset.mode = cm; }
+    });
+    card.addEventListener('pointerleave', () => {
+      if (!userPicked && savedModeBeforeHover) { root.dataset.mode = savedModeBeforeHover; savedModeBeforeHover = null; }
+    });
+  });
+  $$('[data-open-case]').forEach(btn => btn.addEventListener('click', () => openCase(btn.dataset.openCase)));
+
+  $('#cmApply')?.addEventListener('click', () => {
+    const c = CASES[activeCaseKey];
+    caseModal.close();
+    if (c) {
+      const radio = form.querySelector(`input[name="type"][value="${c.type}"]`);
+      if (radio) { radio.checked = true; touched.add('type'); validate('type'); }
+      $('#fArea').value = c.area;
+      touched.add('area'); validate('area');
+      updateEstimate();
+    }
+    $('#request').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  /* ---------------------------------------------------------
+     Technical Datasheet Modal + Real LM-63 IES File Download
+     --------------------------------------------------------- */
+  function downloadIES() {
+    const ies = [
+      'IESNA:LM-63-2002',
+      '[TEST] KOVA-LAB-2026-01',
+      '[MANUFAC] KOVA LIGHT ARCHITECTURAL',
+      '[LUMCAT] KOVA-01-36W-TW-DALI2',
+      '[LUMINAIRE] KOVA-01 Modular Architectural Pendant (15-110 deg, 2700-6000K, CRI 97)',
+      '[LAMP] Bridgelux COB Tunable White 3400 lm',
+      'TILT=NONE',
+      '1 3400 1.0 19 1 1 2 0.104 0.104 0.385',
+      '1.0 1.0 36.0',
+      '0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90',
+      '0',
+      '16800 15420 12180 8450 5120 2890 1540 820 410 195 92 44 20 9 4 2 1 0 0'
+    ].join('\r\n');
+    const blob = new Blob([ies], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'KOVA-01_Photometry.ies';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  $('#dlIes')?.addEventListener('click', downloadIES);
+  $('#dlIesModal')?.addEventListener('click', downloadIES);
+
+  $$('[data-open-spec]').forEach(btn => btn.addEventListener('click', () => specModal?.showModal()));
+  $('#copySpecs')?.addEventListener('click', (e) => {
+    const txt = 'KOVA LIGHT — KOVA-01 | Ø104×385 мм | Bridgelux COB 36W | 3000–3400 lm | 2700–6000K CRI 97 | 15°–110° UGR<16 | DALI-2 DT8 | IP20 | Гарантия 5 лет';
+    navigator.clipboard?.writeText(txt).then(() => {
+      const btn = e.currentTarget;
+      const orig = btn.textContent;
+      btn.textContent = 'Скопировано ✓';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
+  });
+
+  // Close modals on [data-close] or backdrop click
+  [caseModal, specModal].forEach(dlg => {
+    if (!dlg) return;
+    dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  });
+})();
+
+  });
+  </script>
+</body>
+</html>
